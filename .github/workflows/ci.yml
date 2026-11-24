@@ -1,0 +1,48 @@
+# CI: en cada push y PR a main revisa tipos, capas, pruebas y build (npm run verificar)
+# y busca vulnerabilidades en las dependencias (npm run auditoria).
+# Si algo falla, el PR no se puede mergear (regla de main en GitHub → Settings → Rules).
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+# Solo lectura: el CI no puede tocar el repo.
+permissions:
+  contents: read
+
+# Si llega un push nuevo a la misma rama, se cancela la corrida anterior.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verificar:
+    name: Verificar
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - name: Bajar el código
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Instalar Node 22 LTS
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Tipos, capas, pruebas y build
+        run: npm run verificar
+
+      - name: Vulnerabilidades en dependencias
+        run: npm run auditoria

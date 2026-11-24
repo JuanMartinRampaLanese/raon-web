@@ -1,0 +1,73 @@
+// Pruebas de la capa de dominio: las reglas puras, sin React ni Next.
+
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  enlaceDeContacto, enlaceMail, enlaceWhatsapp, esEmailValido, esWhatsappValido, numeroLegible,
+} from "../src/dominio/contacto.ts";
+import { esSlugValido, rutaDeArea } from "../src/dominio/area.ts";
+import { formatearPesos } from "../src/dominio/dinero.ts";
+import { esUrlSegura } from "../src/dominio/sitio.ts";
+
+const mensaje = { whatsapp: "Hola RAON, quiero la prueba & más", asunto: "Prueba de 24 h" };
+
+test("WhatsApp: solo acepta dígitos con código de país", () => {
+  assert.equal(esWhatsappValido("59899123456"), true);
+  assert.equal(esWhatsappValido(""), false);
+  assert.equal(esWhatsappValido("+598 99 123 456"), false);
+  assert.equal(esWhatsappValido("099123456a"), false);
+});
+
+test("el enlace de WhatsApp codifica el mensaje y se abre aparte", () => {
+  const e = enlaceWhatsapp("59899123456", mensaje.whatsapp);
+  assert.equal(e.href, "https://wa.me/59899123456?text=Hola%20RAON%2C%20quiero%20la%20prueba%20%26%20m%C3%A1s");
+  assert.equal(e.externo, true);
+});
+
+test("no se arma un enlace con un número o un mail inválido", () => {
+  assert.throws(() => enlaceWhatsapp("abc", "hola"));
+  assert.throws(() => enlaceMail("no-es-un-mail", "hola"));
+  assert.throws(() => enlaceMail("a@b.com?bcc=otro@x.com", "hola"));
+});
+
+test("sin WhatsApp, el contacto cae al mail con el asunto ya escrito", () => {
+  const e = enlaceDeContacto({ email: "contacto@raon.uy", whatsapp: "" }, mensaje);
+  assert.equal(e.href, "mailto:contacto@raon.uy?subject=Prueba%20de%2024%20h");
+  assert.equal(e.externo, false);
+});
+
+test("con WhatsApp válido, el contacto va por WhatsApp", () => {
+  const e = enlaceDeContacto({ email: "contacto@raon.uy", whatsapp: "59899123456" }, mensaje);
+  assert.ok(e.href.startsWith("https://wa.me/59899123456?text="));
+});
+
+test("número legible para Uruguay", () => {
+  assert.equal(numeroLegible("59899123456"), "+598 99 123 456");
+  assert.equal(numeroLegible("5491112345678"), "+5491112345678");
+});
+
+test("mails", () => {
+  assert.equal(esEmailValido("contacto@raon.uy"), true);
+  assert.equal(esEmailValido("contacto@raon"), false);
+  assert.equal(esEmailValido("con tacto@raon.uy"), false);
+});
+
+test("áreas: slug y ruta", () => {
+  assert.equal(esSlugValido("ciberseguridad"), true);
+  assert.equal(esSlugValido("Ciber Seguridad"), false);
+  assert.equal(esSlugValido("../admin"), false);
+  const area = { slug: "automatizacion" } as Parameters<typeof rutaDeArea>[0];
+  assert.equal(rutaDeArea(area), "/automatizacion");
+});
+
+test("pesos uruguayos", () => {
+  assert.equal(formatearPesos(8500), "$\u00a08.500");
+  assert.equal(formatearPesos(230300), "$\u00a0230.300");
+});
+
+test("solo URLs con https", () => {
+  assert.equal(esUrlSegura("https://raon.uy"), true);
+  assert.equal(esUrlSegura("http://raon.uy"), false);
+  assert.equal(esUrlSegura("javascript:alert(1)"), false);
+  assert.equal(esUrlSegura("no es una url"), false);
+});

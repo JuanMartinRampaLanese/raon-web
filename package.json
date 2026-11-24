@@ -1,0 +1,32 @@
+{
+  "name": "raon-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Web de RAON — Automatización y ciberseguridad para pymes en Uruguay",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "capas": "node scripts/verificar-capas.mjs",
+    "pruebas": "node --test \"pruebas/**/*.test.ts\"",
+    "auditoria": "npm audit --omit=dev --audit-level=high",
+    "verificar": "npm run typecheck && npm run capas && npm run pruebas && npm run build"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "dependencies": {
+    "@fontsource-variable/mona-sans": "^5.3.0",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.0.2"
+  }
+}
