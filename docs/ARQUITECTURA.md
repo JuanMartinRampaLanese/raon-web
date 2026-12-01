@@ -47,7 +47,7 @@ Corre en el CI de GitHub en cada cambio, junto con los tipos, las pruebas, el bu
 ## Seguridad
 
 - **CSP con nonce** (`src/seguridad/csp.ts` + `src/proxy.ts`): en cada pedido se crea un número aleatorio de 128 bits y solo corren los scripts y estilos que lo llevan. Un script inyectado no lo tiene, así que no corre. En producción no hay `'unsafe-inline'` ni `'unsafe-eval'`, y no se permite ningún origen externo.
-- Como el nonce cambia en cada pedido, las páginas se arman en el momento (en Vercel, cada visita ejecuta una función). Es el precio de no permitir código en línea; para una landing es despreciable.
+- Como el nonce cambia en cada pedido, las páginas se arman en el momento (en Netlify, cada visita ejecuta una función). Es el precio de no permitir código en línea; para una landing es despreciable.
 - **Demás headers** en `next.config.ts`: HSTS, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, sin `X-Powered-By`.
 - **`security.txt`** en `/.well-known/security.txt` (RFC 9116), generado desde los datos de contacto.
 - **Sin cookies, sin analítica, sin formularios, sin terceros.**
@@ -65,6 +65,10 @@ Ejemplo: «Marketing» en `raon.uy/marketing`.
 4. **Presentación** — creá `src/presentacion/paginas/Marketing.tsx` combinando las piezas de `secciones/Comunes.tsx` (`HeroDeArea`, `EncabezadoDeSeccion`, `ListaDeItems`, `Pasos`, `Preguntas`) con `Cabecera`, `Cierre` y `Pie`.
 5. **Ruta** — creá `src/app/marketing/page.tsx` copiando `src/app/automatizacion/page.tsx`.
 6. Corré `npm run verificar`. El menú, el pie, la portada y el sitemap la muestran solos.
+
+## Cómo sumar un producto
+
+Agregá una sola entrada en `src/datos/productos.ts`. Si lleva una URL `demo` válida, aparece arriba en la vitrina de `/automatizacion`; si no lleva `demo`, aparece en «Otras automatizaciones». La capa de aplicación prepara automáticamente el enlace de la demo y el contacto con el mensaje propio del producto.
 
 ## Decisiones
 

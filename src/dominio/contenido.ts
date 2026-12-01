@@ -47,13 +47,6 @@ export type Paso = {
   texto: string;
 };
 
-export type Hito = {
-  cuando: string;
-  titulo: string;
-  texto: string;
-  tono: Tono;
-};
-
 export type Pregunta = {
   pregunta: string;
   respuesta: string;

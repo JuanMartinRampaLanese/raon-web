@@ -3,7 +3,7 @@
 
 import type { Accion } from "./area.ts";
 import type {
-  BotonSecundario, Cierre, Encabezado, Hito, ItemConIcono, Metadatos, Paso, Pregunta, TextoDestacado,
+  BotonSecundario, Cierre, Encabezado, ItemConIcono, Metadatos, Paso, Pregunta, TextoDestacado,
 } from "./contenido.ts";
 
 /** Lo que tienen todas las páginas con cabecera y pie. */
@@ -33,10 +33,9 @@ export type PaginaPortada = PaginaBase & {
 
 export type PaginaAutomatizacion = PaginaBase & {
   hero: HeroDeArea;
-  secuencia: Encabezado & { hitos: readonly Hito[]; nota: TextoDestacado };
-  incluye: { titulo: string; funciones: readonly ItemConIcono[] };
-  empezar: Encabezado & { pasos: readonly Paso[]; rubros: { titulo: string; lista: readonly string[] } };
-  servicios: Encabezado & { items: readonly ItemConIcono[] };
+  productos: Encabezado;
+  otras: Encabezado;
+  trabajamos: Encabezado & { pasos: readonly Paso[] };
   preguntas: readonly Pregunta[];
   cierre: Cierre;
 };

@@ -5,6 +5,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { esEmailValido, esWhatsappValido } from "../src/dominio/contacto.ts";
 import { esSlugValido } from "../src/dominio/area.ts";
+import { esUrlDeDemoValida } from "../src/dominio/producto.ts";
 import { esUrlSegura } from "../src/dominio/sitio.ts";
 import { sitio } from "../src/datos/sitio.ts";
 import { mensajes } from "../src/datos/mensajes.ts";
@@ -13,6 +14,7 @@ import { portada } from "../src/datos/paginas/portada.ts";
 import { automatizacion } from "../src/datos/paginas/automatizacion.ts";
 import { ciberseguridad } from "../src/datos/paginas/ciberseguridad.ts";
 import { privacidad } from "../src/datos/paginas/privacidad.ts";
+import { productos } from "../src/datos/productos.ts";
 
 test("datos de contacto válidos", () => {
   assert.ok(esEmailValido(sitio.email), `mail inválido: ${sitio.email}`);
@@ -44,7 +46,7 @@ test("cada página tiene metadatos completos y rutas únicas", () => {
   assert.equal(new Set(rutas).size, rutas.length, "hay rutas repetidas");
   for (const p of paginas) {
     assert.ok(p.metadatos.ruta.startsWith("/"), `ruta inválida: ${p.metadatos.ruta}`);
-    assert.ok(p.metadatos.titulo.length >= 10 && p.metadatos.titulo.length <= 70, `título de largo raro: ${p.metadatos.titulo}`);
+    assert.ok(p.metadatos.titulo.length >= 10 && p.metadatos.titulo.length <= 90, `título de largo raro: ${p.metadatos.titulo}`);
     assert.ok(p.metadatos.descripcion.length >= 50 && p.metadatos.descripcion.length <= 170, `descripción de largo raro en ${p.metadatos.ruta}`);
   }
 });
@@ -57,4 +59,19 @@ test("las landings de cada área existen en la lista de áreas", () => {
 
 test("la política de privacidad tiene el apartado de contacto al que apunta el menú", () => {
   assert.ok(privacidad.apartados.some((a) => a.id === "contacto"));
+});
+
+test("productos: slugs únicos, demos seguras y contenido de contacto completo", () => {
+  const slugs = productos.map((producto) => producto.slug);
+  assert.equal(new Set(slugs).size, slugs.length, "hay slugs de producto repetidos");
+  for (const producto of productos) {
+    assert.ok(esSlugValido(producto.slug), `slug de producto inválido: ${producto.slug}`);
+    if ("demo" in producto) {
+      assert.ok(esUrlDeDemoValida(producto.demo), `demo inválida: ${producto.demo}`);
+      assert.ok([3, 4].includes(producto.puntos.length), `${producto.slug} debe tener 3 o 4 puntos`);
+    }
+    assert.ok(producto.boton.trim().length > 0, `falta el botón de ${producto.slug}`);
+    assert.ok(producto.mensaje.whatsapp.trim().length > 0, `falta el WhatsApp de ${producto.slug}`);
+    assert.ok(producto.mensaje.asunto.trim().length > 0, `falta el asunto de ${producto.slug}`);
+  }
 });

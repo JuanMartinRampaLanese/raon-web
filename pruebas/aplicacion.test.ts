@@ -2,12 +2,16 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { enlaceDeContacto } from "../src/dominio/contacto.ts";
 import { canalesDeContacto, enlaceDeAccion } from "../src/aplicacion/contacto.ts";
 import { enlacesDelMenu, enlacesDelPie } from "../src/aplicacion/navegacion.ts";
+import { contenidoDeAutomatizacion } from "../src/aplicacion/paginas.ts";
 import { datosEstructuradosComoJson, entradasDelSitemap, metadatosDePagina } from "../src/aplicacion/seo.ts";
 import { contenidoSecurityTxt } from "../src/aplicacion/seguridad.ts";
 import { acciones } from "../src/datos/acciones.ts";
 import { areas } from "../src/datos/areas.ts";
+import { productos } from "../src/datos/productos.ts";
+import { sitio } from "../src/datos/sitio.ts";
 
 test("cada acción tiene un enlace de contacto (WhatsApp o mail)", () => {
   for (const accion of Object.values(acciones)) {
@@ -56,4 +60,22 @@ test("security.txt cumple el RFC 9116 y vence en menos de un año", () => {
   const vence = new Date(/^Expires: (.+)$/m.exec(texto)?.[1] ?? "");
   const dias = (vence.getTime() - hoy.getTime()) / 86_400_000;
   assert.ok(dias > 300 && dias < 365, `vence en ${dias} días`);
+});
+
+test("los productos con demo traen un enlace externo", () => {
+  const contenido = contenidoDeAutomatizacion();
+  assert.ok(contenido.productos.conDemo.length > 0);
+  for (const producto of contenido.productos.conDemo) {
+    assert.equal(producto.demo?.externo, true, `la demo de ${producto.slug} debe abrirse aparte`);
+  }
+});
+
+test("cada producto usa su propio mensaje de contacto", () => {
+  const contenido = contenidoDeAutomatizacion();
+  const preparados = [...contenido.productos.conDemo, ...contenido.productos.sinDemo];
+  for (const producto of productos) {
+    const preparado = preparados.find((candidato) => candidato.slug === producto.slug);
+    assert.ok(preparado, `falta preparar ${producto.slug}`);
+    assert.deepEqual(preparado.contacto, enlaceDeContacto(sitio, producto.mensaje));
+  }
 });

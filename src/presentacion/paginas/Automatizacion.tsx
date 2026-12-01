@@ -1,96 +1,87 @@
-// CAPA DE PRESENTACIÓN — landing de automatización (raon.uy/automatizacion).
+// CAPA DE PRESENTACIÓN — vitrina de automatizaciones (raon.uy/automatizacion).
 
-import type { PaginaAutomatizacion } from "@/dominio/paginas";
-import { BotonAccion, ConDestacado } from "@/presentacion/componentes/Enlaces";
-import { Check, IconoPorNombre } from "@/presentacion/componentes/Iconos";
+import type { ContenidoAutomatizacion } from "@/aplicacion/paginas";
+import { atributosExternos, BotonAccion, ConDestacado } from "@/presentacion/componentes/Enlaces";
+import { IconoPorNombre } from "@/presentacion/componentes/Iconos";
 import { Cabecera } from "@/presentacion/estructura/Cabecera";
 import { Cierre } from "@/presentacion/estructura/Cierre";
 import { Pie } from "@/presentacion/estructura/Pie";
-import { ChatDeudor, PanelDeudas } from "@/presentacion/ilustraciones/Cobranza";
-import { EncabezadoDeSeccion, HeroDeArea, ListaDeItems, Pasos, Preguntas } from "@/presentacion/secciones/Comunes";
+import { EncabezadoDeSeccion, HeroDeArea, ListaCheck, Pasos, Preguntas } from "@/presentacion/secciones/Comunes";
 
-export function Automatizacion({ contenido }: { contenido: PaginaAutomatizacion }) {
-  const { accion, secuencia, incluye, empezar, servicios } = contenido;
+export function Automatizacion({ contenido }: { contenido: ContenidoAutomatizacion }) {
+  const { pagina, productos } = contenido;
+  const { accion, trabajamos } = pagina;
 
   return (
     <>
       <Cabecera accion={accion} areaActual="automatizacion" />
 
       <main id="contenido">
-        {/* Inicio: qué es + el chat que recibe un deudor */}
-        <HeroDeArea contenido={contenido.hero} accion={accion}>
-          <div className="hero-producto">
-            <ChatDeudor />
-          </div>
-        </HeroDeArea>
+        <HeroDeArea contenido={pagina.hero} accion={accion} />
 
-        {/* Cómo funciona */}
-        <section id="como-funciona" aria-labelledby="t-como" className="pantalla fondo-grafito">
+        <section id="productos" aria-labelledby="t-productos" className="pantalla fondo-grafito seccion-cards">
           <div className="wrap columna">
-            <EncabezadoDeSeccion id="t-como" contenido={secuencia} />
-            <ol className="linea-tiempo">
-              <li className="linea-tiempo-riel" aria-hidden="true"><span className="linea-tiempo-progreso" /></li>
-              {secuencia.hitos.map((h) => (
-                <li key={h.cuando} className="hito">
-                  <span className={`hito-punto fondo-${h.tono}`} aria-hidden="true" />
-                  <p className="hito-cuando">{h.cuando}</p>
-                  <h3 className="hito-titulo">{h.titulo}</h3>
-                  <p className="hito-texto">«{h.texto}»</p>
+            <EncabezadoDeSeccion id="t-productos" contenido={pagina.productos} />
+            <ul className="productos-demo">
+              {productos.conDemo.map((producto) => (
+                <li key={producto.slug} className="producto-card">
+                  <span className="producto-icono" aria-hidden="true">
+                    <IconoPorNombre nombre={producto.icono} tam={26} trazo={1.8} color="var(--acero-claro)" />
+                  </span>
+                  <h3>{producto.nombre}</h3>
+                  <p className="producto-resumen">{producto.resumen}</p>
+                  {producto.paraQuien && <p className="producto-destino"><strong>Para:</strong> {producto.paraQuien}</p>}
+                  <ListaCheck items={producto.puntos} className="producto-puntos" />
+                  {producto.nota && <p className="producto-nota"><ConDestacado valor={producto.nota} /></p>}
+                  <div className="producto-acciones">
+                    {producto.demo && (
+                      <a
+                        href={producto.demo.href}
+                        {...atributosExternos(producto.demo)}
+                        className="boton boton-secundario"
+                        aria-label={`Probar la demo de ${producto.nombre} (se abre en otra pestaña)`}
+                      >
+                        Probar demo
+                      </a>
+                    )}
+                    <a href={producto.contacto.href} {...atributosExternos(producto.contacto)} className="enlace-producto">
+                      {producto.boton}
+                    </a>
+                  </div>
                 </li>
               ))}
-            </ol>
-            <div className="nota-pago">
-              <span className="nota-pago-icono" aria-hidden="true"><Check tam={20} trazo={2.6} color="var(--noche)" /></span>
-              <p><ConDestacado valor={secuencia.nota} /></p>
-            </div>
+            </ul>
           </div>
         </section>
 
-        {/* Qué incluye */}
-        <section id="incluye" aria-labelledby="t-incluye" className="pantalla">
-          <div className="wrap dos-columnas dos-columnas-producto">
-            <div className="columna">
-              <h2 id="t-incluye" className="titulo-seccion">{incluye.titulo}</h2>
-              <ul className="funciones">
-                {incluye.funciones.map((f) => (
-                  <li key={f.titulo}>
-                    <span className="funcion-icono"><IconoPorNombre nombre={f.icono} tam={22} trazo={1.8} color="var(--acero-claro)" /></span>
-                    <div>
-                      <h3>{f.titulo}</h3>
-                      <p>{f.texto}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <PanelDeudas />
-          </div>
-        </section>
-
-        {/* Cómo empezamos */}
-        <section id="empezar" aria-labelledby="t-empezar" className="pantalla fondo-grafito">
+        <section id="otras" aria-labelledby="t-otras" className="pantalla seccion-cards">
           <div className="wrap columna">
-            <EncabezadoDeSeccion id="t-empezar" contenido={empezar} />
-            <Pasos pasos={empezar.pasos} />
-            <div className="rubros">
-              <h3 className="rubros-titulo">{empezar.rubros.titulo}</h3>
-              <ul>{empezar.rubros.lista.map((r) => <li key={r}>{r}</li>)}</ul>
-            </div>
+            <EncabezadoDeSeccion id="t-otras" contenido={pagina.otras} />
+            <ul className="productos-simples">
+              {productos.sinDemo.map((producto) => (
+                <li key={producto.slug}>
+                  <IconoPorNombre nombre={producto.icono} tam={28} trazo={1.7} color="var(--acero-claro)" />
+                  <h3>{producto.nombre}</h3>
+                  <p>{producto.resumen}</p>
+                  <a href={producto.contacto.href} {...atributosExternos(producto.contacto)} className="enlace-producto">
+                    {producto.boton}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <section id="trabajamos" aria-labelledby="t-trabajamos" className="pantalla fondo-grafito">
+          <div className="wrap columna">
+            <EncabezadoDeSeccion id="t-trabajamos" contenido={trabajamos} />
+            <Pasos pasos={trabajamos.pasos} />
             <BotonAccion accion={accion} className="boton boton-primario alinear-inicio" />
           </div>
         </section>
 
-        {/* Otras automatizaciones */}
-        <section id="servicios" aria-labelledby="t-servicios" className="pantalla">
-          <div className="wrap columna">
-            <EncabezadoDeSeccion id="t-servicios" contenido={servicios} />
-            <ListaDeItems items={servicios.items} className="servicios" />
-          </div>
-        </section>
-
-        <Preguntas items={contenido.preguntas} />
-
-        <Cierre accion={accion} contenido={contenido.cierre} />
+        <Preguntas items={pagina.preguntas} />
+        <Cierre accion={accion} contenido={pagina.cierre} />
       </main>
 
       <Pie accion={accion} />

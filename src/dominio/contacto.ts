@@ -2,7 +2,7 @@
 // TypeScript puro: no conoce React, Next ni los textos de la web.
 
 /** Por qué escribe el visitante. Cada motivo tiene su mensaje precargado. */
-export type Motivo = "charla" | "prueba" | "seguridad" | "general";
+export type Motivo = "charla" | "seguridad" | "general";
 
 /** Texto precargado para cada canal. */
 export type Mensaje = {

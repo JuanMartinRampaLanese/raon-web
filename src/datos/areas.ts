@@ -18,7 +18,7 @@ export const areas: readonly Area[] = [
     ],
     dato: "Prueba de 24 horas sin costo",
     verMas: "Ver automatización",
-    accion: acciones.prueba,
+    accion: acciones.charla,
     icono: "engranaje",
   },
   {

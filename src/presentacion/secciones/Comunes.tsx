@@ -24,11 +24,15 @@ export function EncabezadoDeSeccion({ id, contenido }: { id: string; contenido: 
 /** Primera pantalla de la landing de un área: texto a la izquierda y el producto a la derecha. */
 export function HeroDeArea({
   contenido, accion, conPanel = false, children,
-}: { contenido: ContenidoHero; accion: Accion; conPanel?: boolean; children: ReactNode }) {
+}: { contenido: ContenidoHero; accion: Accion; conPanel?: boolean; children?: ReactNode }) {
+  const clase = children
+    ? (conPanel ? "wrap dos-columnas dos-columnas-producto" : "wrap dos-columnas")
+    : "wrap hero-linea-sola";
+
   return (
     <section id="inicio" className="pantalla hero-linea">
       <div className="hero-luz" aria-hidden="true" />
-      <div className={conPanel ? "wrap dos-columnas dos-columnas-producto" : "wrap dos-columnas"}>
+      <div className={clase}>
         <div className="columna">
           <h1 className={`titulo-linea entra ${orden(0)}`}>{contenido.titulo}</h1>
           <p className={`bajada entra ${orden(1)}`}>{contenido.bajada}</p>
@@ -45,7 +49,7 @@ export function HeroDeArea({
             <a href={contenido.secundario.ancla} className="boton boton-secundario">{contenido.secundario.texto}</a>
           </div>
         </div>
-        {children}
+        {children ?? null}
       </div>
     </section>
   );
