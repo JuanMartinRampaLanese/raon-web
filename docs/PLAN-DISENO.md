@@ -54,7 +54,7 @@ Una portada de marca y una landing por área (`src/config/areas.ts`).
 |---|---|---|---|---|
 | inicio | La marca + las dos ofertas | Emblema grande y wordmark | 1 | Entra una vez y un destello cruza las alas 3 veces |
 | areas | Una tarjeta por área con su oferta | Íconos de línea | 1 | — |
-| contacto | Charla de 15 min + firma de JuanMa | Emblema | 1 | — |
+| contacto | Charla de 15 min + canales de contacto | Emblema | 1 | — |
 
 **`/automatizacion`**
 

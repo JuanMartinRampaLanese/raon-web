@@ -456,11 +456,6 @@ details p { padding: 0 32px 22px 0; color: var(--acero); font-size: 17px; }
 .canales { display: flex; flex-wrap: wrap; gap: 12px 28px; font-size: 17px; color: var(--acero-claro); }
 .canales li { display: flex; align-items: center; gap: 10px; }
 .canales a { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; transition: color var(--dur-hover) ease; }
-.firma { display: flex; gap: 14px; align-items: center; max-width: 34em; padding-top: 24px; border-top: 1px solid var(--borde); color: var(--acero); font-size: 15px; }
-.monograma {
-  width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; flex-shrink: 0;
-  border: 1px solid var(--cobre); color: var(--cobre); font-weight: 650; font-size: 17px; letter-spacing: 0.08em;
-}
 @media (max-width: 760px) {
   .contacto { grid-template-columns: 1fr; }
   .emblema-cierre { order: -1; justify-self: start; width: 140px !important; }

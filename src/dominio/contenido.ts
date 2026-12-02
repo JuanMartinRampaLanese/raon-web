@@ -70,9 +70,3 @@ export type Cierre = {
   titulo: string;
   bajada: string;
 };
-
-/** Quién responde: va en el cierre de cada página. */
-export type Firma = {
-  iniciales: string;
-  texto: TextoDestacado;
-};
