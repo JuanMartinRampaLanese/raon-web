@@ -2,7 +2,7 @@
 
 **Tipo:** Software (cobranza automática que RAON instala y opera para pymes), con la marca como protagonista del hero.
 **Qué y a quién:** recordatorios de cobro por WhatsApp y mail, conciliación bancaria y ciberseguridad para estudios contables, administradoras de edificios e inmobiliarias de Uruguay.
-**Acción principal (una por página):** portada «Pedir una charla de 15 min», automatización «Pedir prueba de 24 h», ciberseguridad «Pedir revisión gratis». Misma redacción en menú, hero, cierre y barra del celular de cada página.
+**Acción principal (una por página):** portada y automatización «Pedir una charla de 15 min», ciberseguridad «Pedir revisión gratis». Misma redacción en menú, hero, cierre y barra del celular de cada página.
 **Material real:** el emblema Seraphos (alas de plata, anillo de cobre, fondo negro) usado tal cual, wordmark RAON, contacto@raon.uy, WhatsApp (pendiente), textos de las plantillas del producto. Sin fotos, precios ni testimonios todavía.
 
 ## Sistema visual
@@ -29,14 +29,14 @@ El aviso usa el cobre. Los estados del producto se muestran con fondo tenue y te
 **Concepto de layout:** el hero es la marca (emblema grande + RAON + categoría), centrado. Desde la segunda pantalla manda el producto: texto a la izquierda, interfaz real a la derecha. Secciones alternan noche y grafito; seguridad y cierre llevan una luz de cobre muy tenue.
 
 ```
-┌──────────── cabecera: emblema RAON · menú · [Pedir prueba de 24 h] ────────────┐
+┌─────────── cabecera: emblema RAON · menú · [Pedir una charla de 15 min] ───────┐
 │                               (emblema grande)                                 │
 │                                R  A  O  N                                      │
 │              Automatización y ciberseguridad para pymes en Uruguay             │
-│                       subtítulo  ·  [Pedir prueba]  [Ver cómo funciona]        │
+│                       subtítulo  ·  [Pedir charla]  [Ver las demos]            │
 │                   ✓ Prueba de 24 h sin costo   ✓ Revisión de seguridad gratis   │
 └────────────────────────────────────────────────────────────────────────────────┘
-┌─ Cobranza automática por WhatsApp y mail ────────┬──── teléfono con el chat ────┐
+┌─ Productos con demo: cobranza y conciliación, dos cards por fila ──────────────┐
 ```
 
 **Principios**
@@ -54,19 +54,18 @@ Una portada de marca y una landing por área (`src/config/areas.ts`).
 |---|---|---|---|---|
 | inicio | La marca + las dos ofertas | Emblema grande y wordmark | 1 | Entra una vez y un destello cruza las alas 3 veces |
 | areas | Una tarjeta por área con su oferta | Íconos de línea | 1 | — |
-| contacto | Charla de 15 min + firma de JuanMa | Emblema | 1 | — |
+| contacto | Charla de 15 min + canales de contacto | Emblema | 1 | — |
 
 **`/automatizacion`**
 
 | id | Idea | Imagen | Alto | Momento |
 |---|---|---|---|---|
-| inicio | Cobranza automática + prueba de 24 h | Chat del deudor | 1 | Los mensajes llegan en orden al cargar |
-| como-funciona | La secuencia −3 → 30 días | Línea de tiempo | 1 | La línea se llena al bajar |
-| incluye | Qué incluye | Panel de deudas (ejemplo) | 1 | — |
-| empezar | 3 pasos + rubros | Pasos numerados | 1 | — |
-| servicios | Otras automatizaciones | Íconos de línea | 1 | — |
+| inicio | La categoría + charla de 15 min | Texto en una columna | 1 | El texto entra al cargar |
+| productos | Productos que se pueden probar | Cards con enlace a cada demo | 1 o más | — |
+| otras | Otras automatizaciones | Cards simples con íconos de línea | 1 | — |
+| trabajamos | 3 pasos para empezar | Pasos numerados | 1 | — |
 | preguntas | Preguntas frecuentes | — | 1 | — |
-| contacto | Frase de marca + prueba | Emblema | 1 | — |
+| contacto | Frase de marca + charla | Emblema | 1 | — |
 
 **`/ciberseguridad`**
 

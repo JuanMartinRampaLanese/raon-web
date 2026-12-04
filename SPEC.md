@@ -1,7 +1,7 @@
 # SPEC — raon-web (web de RAON)
 
 Web pública de **RAON**, agencia de automatización e IA para pymes de Uruguay.
-Dominio: **https://raon.uy** (raon.com.uy redirige acá). Hosting: **Vercel**. DNS y mail: **Cloudflare**.
+Dominio: **https://raon.uy** (raon.com.uy redirige acá). Hosting: **Netlify** (plan gratis: permite uso comercial; el plan gratis de Vercel no). Si algún día se pasa a Vercel Pro, solo cambia la sección 7. DNS y mail: **Cloudflare**.
 
 El objetivo de la página es uno solo: **que el visitante escriba por WhatsApp o mail** para pedir la prueba de 24 h de cobranza automática o la revisión de seguridad gratis.
 
@@ -11,13 +11,13 @@ El objetivo de la página es uno solo: **que el visitante escriba por WhatsApp o
 
 | Pieza | Elección | Por qué |
 |---|---|---|
-| Framework | Next.js 16 (App Router) + React 19 + TypeScript `strict` | Lo que usa Vercel por defecto |
+| Framework | Next.js 16 (App Router) + React 19 + TypeScript `strict` | Estándar y bien soportado en Netlify |
 | Estilos | Un solo `src/presentacion/estilos/globales.css` con variables CSS | Sin Tailwind ni librerías de UI: menos dependencias |
 | Fuentes | `@fontsource-variable/mona-sans` (ancho y peso variables) | Se sirve desde el propio dominio. **No usar `next/font/google`** (necesita internet en el build y manda datos a Google) |
 | Arquitectura | En capas: dominio, datos, aplicación, presentación y rutas, más seguridad transversal | Cada parte cambia sin romper las otras. Ver `docs/ARQUITECTURA.md`; `npm run capas` lo verifica |
 | JS en el cliente | Solo `MenuCelular` | Todo lo demás son Server Components. El menú del celular usa el popover nativo; las preguntas frecuentes, `<details>` |
 | Pruebas | `node --test` sobre las capas de TypeScript puro | Sin librerías de pruebas: Node 22 ejecuta TypeScript directo |
-| Analítica | Ninguna por ahora | Si se agrega, que sea sin cookies (Vercel Web Analytics) |
+| Analítica | Ninguna por ahora | Si se agrega, que sea sin cookies |
 
 ## 2. Configuración en un solo lugar
 
@@ -36,8 +36,8 @@ export const sitio: Sitio = {
 
 `npm run pruebas` falla si el mail, el número o la URL no son válidos.
 
-- Cada página tiene **una acción principal** (`src/datos/acciones.ts`) que se escribe igual en el menú, el hero, el cierre y la barra del celular: portada «Pedir una charla de 15 min», automatización «Pedir prueba de 24 h», ciberseguridad «Pedir revisión gratis».
-- Cada botón abre WhatsApp con un **mensaje precargado** según su motivo (charla, prueba, revisión de seguridad, consulta general), en `src/datos/mensajes.ts`. Si `whatsapp` está vacío, abre el mail con el asunto ya escrito.
+- Cada página tiene **una acción principal** (`src/datos/acciones.ts`) que se escribe igual en el menú, el hero, el cierre y la barra del celular: portada y automatización «Pedir una charla de 15 min», ciberseguridad «Pedir revisión gratis».
+- Las acciones generales abren WhatsApp con un **mensaje precargado** según su motivo (charla, revisión de seguridad o consulta general), en `src/datos/mensajes.ts`. Cada producto tiene su mensaje propio en `src/datos/productos.ts`. Si `whatsapp` está vacío, abren el mail con el asunto ya escrito.
 
 ## 3. Páginas: una por área
 
@@ -48,18 +48,17 @@ La web es una portada de marca más **una landing por área**. Las áreas viven 
 |---|---|
 | `#inicio` | Emblema grande, wordmark RAON, H1 «Automatización y ciberseguridad para pymes en Uruguay», subtítulo, botones «Pedir una charla de 15 min» y «Ver servicios», y las dos ofertas (prueba de 24 h y revisión gratis) |
 | `#areas` | «Servicios de RAON»: una tarjeta por área (resumen, 4 puntos, la oferta y el botón a su página) |
-| `#contacto` | «Menos tareas repetidas, menos puertas abiertas.», charla de 15 min, mail/WhatsApp y firma de JuanMa |
+| `#contacto` | «Menos tareas repetidas, menos puertas abiertas.», charla de 15 min y canales de mail/WhatsApp |
 
 ### `/automatizacion`
 | Ancla | Contenido |
 |---|---|
-| `#inicio` | H1 «Automatización para pymes en Uruguay», qué hace la cobranza, 3 datos y el chat que recibe un deudor |
-| `#como-funciona` | Línea de tiempo: 3 días antes, día 1, 7, 15 y 30, con colores de estado |
-| `#incluye` | 6 funciones + panel de deudas por días de atraso (datos de ejemplo) |
-| `#empezar` | 3 pasos (charla, prueba 24 h, activación) + rubros |
-| `#servicios` | Otras automatizaciones: conciliación bancaria, agente de WhatsApp, lectura de facturas, a medida |
-| `#preguntas` | 6 preguntas frecuentes (incluye datos de los clientes y precio) |
-| `#contacto` | «Cobrá a tiempo sin perseguir a nadie.», prueba y precio de lanzamiento |
+| `#inicio` | H1 «Automatización para pymes en Uruguay», 3 datos, acción «Pedir una charla de 15 min» y enlace a las demos |
+| `#productos` | Cards de cobranza automática y conciliación bancaria, con sus puntos, contacto y enlace externo a cada demo |
+| `#otras` | Cards simples de agente de WhatsApp, lectura de facturas y automatizaciones a medida |
+| `#trabajamos` | 3 pasos: charla de 15 minutos, prueba con datos del negocio y activación |
+| `#preguntas` | 4 preguntas frecuentes sobre demos, sistemas, datos de clientes y precio |
+| `#contacto` | «Que las tareas repetidas se hagan solas.», charla y precio de lanzamiento |
 
 ### `/ciberseguridad`
 | Ancla | Contenido |
@@ -72,12 +71,15 @@ La web es una portada de marca más **una landing por área**. Las áreas viven 
 | `#contacto` | «Cerrá las puertas antes de que alguien entre.», revisión gratis para 10 negocios |
 
 ### `/privacidad`
-Política de privacidad (Ley 18.331): responsable, qué pasa al visitar la web (sin formularios, cookies, analítica ni terceros; Vercel registra datos técnicos), qué pasa al escribir por WhatsApp o mail, derechos y cómo ejercerlos, reclamo ante la URCDP. Enlazada en el pie e incluida en el sitemap. Textos en `src/datos/paginas/privacidad.ts`: **JuanMa los revisa antes de publicar.**
+Política de privacidad (Ley 18.331): responsable, qué pasa al visitar la web (sin formularios, cookies, analítica ni terceros; Netlify registra datos técnicos), qué pasa al escribir por WhatsApp o mail, derechos y cómo ejercerlos, reclamo ante la URCDP. Enlazada en el pie e incluida en el sitemap. Textos en `src/datos/paginas/privacidad.ts`: **JuanMa los revisa antes de publicar.**
 
 ### Cómo sumar un área nueva
 Paso a paso, capa por capa, en **`docs/ARQUITECTURA.md`** («Cómo sumar un área nueva»). La portada, el menú, el pie y el sitemap la muestran solos.
 
-A 1024 px o más de ancho, cada sección mide una pantalla debajo de la cabecera. No inventar cifras, clientes ni testimonios: los montos, nombres y hallazgos de las interfaces son ejemplos y llevan la etiqueta «Ejemplo».
+### Cómo sumar un producto
+Agregá una entrada en **`src/datos/productos.ts`**. Si tiene `demo`, sale en la vitrina superior; si no, en «Otras automatizaciones». El detalle está en `docs/ARQUITECTURA.md` («Cómo sumar un producto»).
+
+A 1024 px o más de ancho, cada sección mide una pantalla debajo de la cabecera; las secciones con cards pueden crecer si se agregan productos. No inventar cifras, clientes ni testimonios: los montos, nombres y hallazgos de las interfaces son ejemplos y llevan la etiqueta «Ejemplo».
 
 ## 4. Diseño
 
@@ -88,7 +90,7 @@ El plan completo está en `docs/PLAN-DISENO.md`.
 - **Radios:** 6 px chips internos, 10 px botones, 18 px paneles, 40 px el teléfono.
 - **Logo:** el emblema Seraphos tal cual, sin redibujar (`src/presentacion/componentes/Emblema.tsx`, archivos en `public/marca/`), favicon `src/app/icon.png` e ícono de iPhone `src/app/apple-icon.png`. Si aparece el archivo original en alta resolución, reemplazar `public/marca/emblema.webp`. La mascota queda para más adelante.
 - **Celular:** menú a pantalla completa, botones a ancho completo y barra fija con la acción principal de cada página, que aparece después del hero.
-- **Movimiento:** en la portada el hero entra una vez al cargar y un destello metálico cruza las alas del emblema 3 veces (máscara con la forma del logo, solo `transform`). En las landings de cada área, el hero entra al cargar y el producto se arma en orden (el chat en automatización, el informe en ciberseguridad); los avisos de vigilancia llegan al bajar y la línea de tiempo se llena (CSS `animation-timeline`, sin JS). Con `prefers-reduced-motion` quedan solo fundidos. Nada de fade al hacer scroll en las secciones.
+- **Movimiento:** en la portada el hero entra una vez al cargar y un destello metálico cruza las alas del emblema 3 veces (máscara con la forma del logo, solo `transform`). En automatización entra el texto del hero; en ciberseguridad el informe se arma en orden y los avisos de vigilancia llegan al bajar (CSS `animation-timeline`, sin JS). Con `prefers-reduced-motion` quedan solo fundidos. Nada de fade al hacer scroll en las secciones.
 
 ## 5. SEO y redes
 
@@ -126,13 +128,14 @@ El proceso que mantiene todo esto en el tiempo (dependencias, CI, cuentas y DNS)
 ## 7. Publicación
 
 1. Repo `raon-web` en GitHub (público).
-2. Vercel → Add New → Project → importar el repo. Sin variables de entorno.
-3. Vercel → Settings → Domains → agregar `raon.uy` y `www.raon.uy` (www redirige a raon.uy).
-4. Cloudflare → raon.uy → DNS: crear los registros que pide Vercel con la **nube en gris (DNS only)**. No tocar los MX ni el SPF/DKIM del mail.
-5. Cloudflare → raon.com.uy:
+2. Netlify → Import from Git → `raon-web`. Variable `NODE_VERSION=22`. Cada publicación a producción gasta 15 de los 300 créditos del mes; las vistas previas de los PR no gastan. Juntar cambios en un solo PR.
+3. Netlify → Project configuration → Access & security → Visitor access: sin protección recién cuando JuanMa revisó la web.
+4. Netlify → Domain management: agregar `raon.uy` y `www.raon.uy` (www redirige a raon.uy).
+5. Cloudflare → raon.uy → DNS: crear los registros que pide Netlify con la **nube en gris (DNS only)**. No tocar los MX ni el SPF/DKIM del mail.
+6. Cloudflare → raon.com.uy:
    - DNS: registros `A` para `@` y `www` apuntando a `192.0.2.1` con la **nube naranja (Proxied)**. Es una IP de relleno: Cloudflare responde la redirección antes de llegar ahí.
    - Rules → Redirect Rules → Create rule → Wildcard pattern. Request URL: `https://*raon.com.uy/*`. Target URL: `https://raon.uy/${2}`. Status 301. Marcar "Preserve query string".
-6. Cloudflare → raon.uy → SSL/TLS: modo **Full (strict)**.
+7. Demos: `conciliacion.raon.uy` y `cobranza.raon.uy` son proyectos de Vercel aparte (repos `raon-conciliacion-bancaria` y `raon-cobranza-automatica`, `NEXT_PUBLIC_DEMO_MODE=true`), con CNAME en Cloudflare en DNS only. Si un cliente compra el producto, su versión real va en otro hosting.
 
 ## 8. Fases
 
@@ -153,38 +156,40 @@ Los headers protegen la página; esta fase protege todo lo que la rodea (depende
 - [x] `.github/dependabot.yml`: ecosistemas `npm` y `github-actions`, revisión semanal, actualizaciones menores y de parche agrupadas en un solo PR.
 - [x] `.github/workflows/ci.yml`: en cada push y PR a `main` corre `npm ci`, `npm run verificar` (tipos, capas, pruebas y build) y `npm run auditoria` (`npm audit --omit=dev --audit-level=high`). Node 22 LTS, `permissions: contents: read`, acciones oficiales de GitHub en su última versión mayor.
 - [x] `security.txt` (RFC 9116) en `/.well-known/security.txt`, generado por un route handler estático que toma el mail de `src/datos/sitio.ts` (nunca escrito a mano). Campos: `Contact`, `Expires` (fecha del build + 1 año), `Preferred-Languages: es, en` y `Canonical`. Si Next no toma la carpeta `.well-known`, servirlo en `/security.txt` y sumar un rewrite en `next.config.ts`.
-- [x] Página `/privacidad` (se adelanta de la Fase 3), con la misma estructura que las demás (`Cabecera` y `Pie`) y metadatos con `metadatosDePagina`. Contenido: la web no tiene formularios, cookies ni analítica; Vercel, el hosting, registra datos técnicos de cada visita, como la IP; qué se hace con lo que llega por WhatsApp o mail; responsable (RAON, Montevideo); derechos de acceso, rectificación, actualización, inclusión y supresión (Ley 18.331) y cómo pedirlos al mail de `src/datos/sitio.ts`; fecha de la última actualización. Link en el `Pie` e incluida en el sitemap. Anotar en el registro que JuanMa tiene que revisar los textos antes de publicar.
+- [x] Página `/privacidad` (se adelanta de la Fase 3), con la misma estructura que las demás (`Cabecera` y `Pie`) y metadatos con `metadatosDePagina`. Contenido: la web no tiene formularios, cookies ni analítica; Netlify, el hosting, registra datos técnicos de cada visita, como la IP; qué se hace con lo que llega por WhatsApp o mail; responsable (RAON, Montevideo); derechos de acceso, rectificación, actualización, inclusión y supresión (Ley 18.331) y cómo pedirlos al mail de `src/datos/sitio.ts`; fecha de la última actualización. Link en el `Pie` e incluida en el sitemap. Anotar en el registro que JuanMa tiene que revisar los textos antes de publicar.
 - [x] Probar con `npm run build && npm start` que la consola del navegador no muestre bloqueos de CSP en ninguna página. Si Next necesita algo que la CSP bloquea, no aflojar la CSP: anotarlo en el registro y avisar a JuanMa.
 - [x] CSP sin `'unsafe-inline'`: nonce por pedido (`src/proxy.ts` + `src/seguridad/csp.ts`).
 - [x] Arquitectura en capas con verificación automática (`npm run capas`) y pruebas (`npm run pruebas`).
 - [ ] JuanMa revisa los textos de `/privacidad` (`src/datos/paginas/privacidad.ts`).
 
 **JuanMa (a mano, en cada panel)**
-- [ ] Verificación en dos pasos con app o llave de seguridad (no SMS) en GitHub, Vercel, Cloudflare, el registrador de los dominios `.uy` y la casilla `contacto@raon.uy`. Guardar los códigos de recuperación fuera de la compu.
-- [ ] GitHub → repo → Settings → Rules → Rulesets: regla para `main` que pida PR con el CI en verde y bloquee force push y borrado. (Se hace apenas exista el repo, en la Fase 2.)
-- [ ] GitHub → repo → Settings → Advanced Security (o Code security): activar Dependabot alerts, secret scanning y push protection (gratis en repos públicos).
+- [ ] Verificación en dos pasos con app o llave de seguridad (no SMS) en GitHub, Netlify, Vercel, Cloudflare, el registrador de los dominios `.uy` y la casilla `contacto@raon.uy`. Guardar los códigos de recuperación fuera de la compu.
+- [x] GitHub → repo → Settings → Rules → Rulesets: regla para `main` que pida PR con el CI en verde y bloquee force push y borrado.
+- [x] GitHub → repo → Settings → Advanced Security (o Code security): Dependabot alerts, secret scanning y push protection activados.
 - [ ] Cloudflare → raon.uy y raon.com.uy → DNS → Settings: activar DNSSEC y cargar el registro DS que da Cloudflare en el registrador.
-- [ ] Cloudflare → raon.uy → DNS: registro CAA `0 issue "letsencrypt.org"` (la autoridad que usa Vercel para el certificado). Agregarlo después de que Vercel muestre el certificado activo; si Vercel avisa que no puede emitirlo, borrar el CAA.
+- [ ] Cloudflare → raon.uy → DNS: el CAA tiene que permitir a la autoridad que emite los certificados de Netlify (la web) y de Vercel (las demos); las dos usan Let's Encrypt. Confirmarlo en los certificados activos antes de agregar `0 issue "letsencrypt.org"`.
 - [ ] Cloudflare → raon.com.uy → DNS (este dominio no manda mail): TXT `@` → `v=spf1 -all` y TXT `_dmarc` → `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s`. Así nadie puede mandar mails haciéndose pasar por él.
 - [ ] raon.uy (sí manda mail): verificar que existan SPF, DKIM y DMARC, sin tocar lo que ya funciona. Es lo mismo que la revisión gratis le revisa a los clientes.
 
 ### Fase 2 — Publicar
-- [ ] Repo en GitHub
-- [ ] Deploy en Vercel
-- [ ] raon.uy y www apuntando a Vercel
+- [x] Repo en GitHub
+- [x] Deploy en Netlify (privado en `raon-web.netlify.app`)
+- [ ] raon.uy y www apuntando a Netlify
 - [ ] raon.com.uy redirigiendo a raon.uy
 - [ ] securityheaders.com en A o A+
 - [ ] internet.nl: raon.uy sin fallas en HTTPS, DNSSEC y mail (SPF, DKIM y DMARC)
 
 ### Fase 3 — Mejoras (después de los primeros clientes)
 - [ ] Video demo de 2 min de cobranza embebido (autoalojado, sin YouTube, para no romper la CSP)
-- [ ] Link a la demo online de cobranza
+- [x] Link a las demos online de cobranza y conciliación
 - [ ] Testimonios reales (solo con permiso por escrito)
 
 ---
 
 ## Registro de avances
 
+- **01/12/2026 (v6.1)** — Se retira la firma personal de JuanMa del cierre compartido en `/`, `/automatizacion` y `/ciberseguridad`. El cierre conserva título, bajada, acción principal, WhatsApp, mail y emblema, sin monograma ni bloque divisorio. También se eliminan el dato, el contrato de dominio, la preparación en Aplicación y los estilos que quedaron sin uso. Se probaron a mano los tres cierres a 1440 y 390 px: no quedan huecos ni líneas sueltas.
+- **01/12/2026 (v6)** — `/automatizacion` pasa a ser una vitrina dirigida por `src/datos/productos.ts`: cobranza y conciliación aparecen con sus demos externas, y agente de WhatsApp, lectura de facturas y automatizaciones a medida quedan como cards simples. Cada producto prepara su propio contacto en Aplicación; el hero, la cabecera, el cierre y la barra del celular usan «Pedir una charla de 15 min». Se eliminan el chat, la línea de tiempo, el panel y sus estilos exclusivos. La web principal pasa de Vercel a Netlify en la política de privacidad y la documentación; las demos siguen como proyectos separados de Vercel. JuanMa tiene que revisar otra vez el texto de `/privacidad` antes de publicar. Probar a mano: demos y mensajes de cada producto; `/automatizacion` a 1440 y 390 px; menú celular y barra fija; consola sin errores de CSP; y que `/` y `/ciberseguridad` no cambien.
 - **20/11/2026 (v5.1)** — WhatsApp cargado: `59891203644` (+598 91 203 644). Los botones de acción pasan de mail a WhatsApp con el mensaje precargado de cada página; el cierre muestra WhatsApp y mail; el JSON-LD suma `telephone`.
 - **20/11/2026 (v5)** — Arquitectura en capas: `dominio` (reglas y tipos), `datos` (textos, contacto, áreas), `aplicacion` (enlaces, menú, SEO, security.txt), `presentacion` (componentes, ilustraciones, estilos) y `app` (rutas finitas), más `seguridad` transversal. Reglas verificadas por `scripts/verificar-capas.mjs` (`npm run capas`) y 29 pruebas con `node --test` (`npm run pruebas`). CSP endurecida: se sacó `'unsafe-inline'` de scripts y estilos; ahora cada pedido lleva un nonce (`src/proxy.ts`) y las páginas son dinámicas. Se probó `experimental.sri` de Next como alternativa estática y no sirve: los scripts en línea de Next quedan bloqueados. Estilos en línea reemplazados por clases (`.orden-N`, `.emblema-N`) y barras del panel en SVG. Hechos los ítems de Codex de la Fase 1.5: Dependabot, CI, `security.txt` y `/privacidad` (pendiente que JuanMa revise los textos). Mismo texto, enlaces y diseño que v4: se compararon las páginas antes y después en Chrome (compu y celular), sin errores en consola ni violaciones de CSP. Los montos usan espacio duro (`$ 8.500` no se corta). Arquitectura y cómo sumar un área: `docs/ARQUITECTURA.md`.
 - **20/11/2026** — Se agrega la Fase 1.5 (seguridad antes de publicar): Dependabot, CI con auditoría de dependencias, `security.txt`, prueba de la CSP en el navegador y `/privacidad` (adelantada de la Fase 3), más una lista de pasos a mano para JuanMa (dos pasos en todas las cuentas, reglas de `main`, DNSSEC, CAA y SPF/DMARC en raon.com.uy). En la Fase 2 se suma el chequeo en internet.nl.

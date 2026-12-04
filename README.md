@@ -72,6 +72,6 @@ public/marca/     emblema en WebP
 
 ## Publicar
 
-Ver la sección 7 de [`SPEC.md`](SPEC.md) (GitHub → Vercel → Cloudflare).
+Ver la sección 7 de [`SPEC.md`](SPEC.md) (GitHub → Netlify → Cloudflare).
 
 © 2026 RAON · Montevideo, Uruguay

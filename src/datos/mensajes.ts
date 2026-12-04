@@ -7,10 +7,6 @@ export const mensajes: Record<Motivo, Mensaje> = {
     whatsapp: "Hola RAON, quiero una charla de 15 minutos para ver qué puedo automatizar o proteger en mi negocio.",
     asunto: "Quiero una charla de 15 minutos",
   },
-  prueba: {
-    whatsapp: "Hola RAON, quiero pedir la prueba de 24 h de la cobranza automática con mis datos.",
-    asunto: "Quiero la prueba de 24 h de cobranza automática",
-  },
   seguridad: {
     whatsapp: "Hola RAON, quiero pedir la revisión de seguridad gratis para mi negocio.",
     asunto: "Revisión de seguridad gratis",

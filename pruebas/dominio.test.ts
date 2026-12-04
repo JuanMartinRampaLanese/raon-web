@@ -7,6 +7,7 @@ import {
 } from "../src/dominio/contacto.ts";
 import { esSlugValido, rutaDeArea } from "../src/dominio/area.ts";
 import { formatearPesos } from "../src/dominio/dinero.ts";
+import { esUrlDeDemoValida, separarProductos } from "../src/dominio/producto.ts";
 import { esUrlSegura } from "../src/dominio/sitio.ts";
 
 const mensaje = { whatsapp: "Hola RAON, quiero la prueba & más", asunto: "Prueba de 24 h" };
@@ -70,4 +71,41 @@ test("solo URLs con https", () => {
   assert.equal(esUrlSegura("http://raon.uy"), false);
   assert.equal(esUrlSegura("javascript:alert(1)"), false);
   assert.equal(esUrlSegura("no es una url"), false);
+});
+
+test("las demos solo pueden vivir en raon.uy por https y sin credenciales ni puerto", () => {
+  assert.equal(esUrlDeDemoValida("https://cobranza.raon.uy"), true);
+  assert.equal(esUrlDeDemoValida("https://raon.uy"), true);
+  for (const url of [
+    "http://cobranza.raon.uy",
+    "javascript:alert(1)",
+    "https://raon.uy.evil.com",
+    "https://otro.com",
+    "https://usuario:clave@cobranza.raon.uy",
+    "https://cobranza.raon.uy:8443",
+    "texto que no es URL",
+  ]) {
+    assert.equal(esUrlDeDemoValida(url), false, `debería rechazar ${url}`);
+  }
+});
+
+test("separar productos conserva el orden de cada grupo", () => {
+  const base = (slug: string, demo?: string) => ({
+    slug,
+    nombre: slug,
+    icono: "engranaje" as const,
+    resumen: slug,
+    puntos: [],
+    boton: "Consultar",
+    mensaje: { whatsapp: "Un mensaje suficientemente largo", asunto: "Consulta" },
+    ...(demo ? { demo } : {}),
+  });
+  const separados = separarProductos([
+    base("uno", "https://uno.raon.uy"),
+    base("dos"),
+    base("tres", "https://tres.raon.uy"),
+    base("cuatro"),
+  ]);
+  assert.deepEqual(separados.conDemo.map((producto) => producto.slug), ["uno", "tres"]);
+  assert.deepEqual(separados.sinDemo.map((producto) => producto.slug), ["dos", "cuatro"]);
 });
