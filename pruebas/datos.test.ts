@@ -61,17 +61,25 @@ test("la política de privacidad tiene el apartado de contacto al que apunta el 
   assert.ok(privacidad.apartados.some((a) => a.id === "contacto"));
 });
 
-test("productos: slugs únicos, demos seguras y contenido de contacto completo", () => {
+test("productos: área válida, slugs únicos, demos seguras y contacto completo", () => {
   const slugs = productos.map((producto) => producto.slug);
   assert.equal(new Set(slugs).size, slugs.length, "hay slugs de producto repetidos");
   for (const producto of productos) {
     assert.ok(esSlugValido(producto.slug), `slug de producto inválido: ${producto.slug}`);
+    assert.ok(areas.some((area) => area.slug === producto.area), `área inválida de ${producto.slug}: ${producto.area}`);
     if ("demo" in producto) {
-      assert.ok(esUrlDeDemoValida(producto.demo), `demo inválida: ${producto.demo}`);
+      assert.ok(esUrlDeDemoValida(producto.demo.url), `demo inválida: ${producto.demo.url}`);
+      assert.ok(producto.demo.texto.trim().length > 0, `falta el texto de la demo de ${producto.slug}`);
       assert.ok([3, 4].includes(producto.puntos.length), `${producto.slug} debe tener 3 o 4 puntos`);
     }
     assert.ok(producto.boton.trim().length > 0, `falta el botón de ${producto.slug}`);
     assert.ok(producto.mensaje.whatsapp.trim().length > 0, `falta el WhatsApp de ${producto.slug}`);
     assert.ok(producto.mensaje.asunto.trim().length > 0, `falta el asunto de ${producto.slug}`);
+  }
+});
+
+test("todos los productos de ciberseguridad tienen demo", () => {
+  for (const producto of productos.filter((producto) => producto.area === "ciberseguridad")) {
+    assert.ok("demo" in producto, `falta la demo de ${producto.slug}`);
   }
 });

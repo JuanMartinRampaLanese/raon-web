@@ -7,10 +7,24 @@ import {
 } from "../src/dominio/contacto.ts";
 import { esSlugValido, rutaDeArea } from "../src/dominio/area.ts";
 import { formatearPesos } from "../src/dominio/dinero.ts";
-import { esUrlDeDemoValida, separarProductos } from "../src/dominio/producto.ts";
+import { esUrlDeDemoValida, productosDeArea, separarProductos, type Producto } from "../src/dominio/producto.ts";
 import { esUrlSegura } from "../src/dominio/sitio.ts";
 
 const mensaje = { whatsapp: "Hola RAON, quiero la prueba & más", asunto: "Prueba de 24 h" };
+
+function productoDePrueba(slug: string, area: string, demo?: string): Producto {
+  return {
+    slug,
+    area,
+    nombre: slug,
+    icono: "engranaje",
+    resumen: slug,
+    puntos: [],
+    boton: "Consultar",
+    mensaje,
+    ...(demo ? { demo: { url: demo, texto: "Probar demo" } } : {}),
+  };
+}
 
 test("WhatsApp: solo acepta dígitos con código de país", () => {
   assert.equal(esWhatsappValido("59899123456"), true);
@@ -76,6 +90,9 @@ test("solo URLs con https", () => {
 test("las demos solo pueden vivir en raon.uy por https y sin credenciales ni puerto", () => {
   assert.equal(esUrlDeDemoValida("https://cobranza.raon.uy"), true);
   assert.equal(esUrlDeDemoValida("https://raon.uy"), true);
+  assert.equal(esUrlDeDemoValida("https://chequeo.raon.uy"), true);
+  assert.equal(esUrlDeDemoValida("https://analizador.raon.uy"), true);
+  assert.equal(esUrlDeDemoValida("https://vigilancia.raon.uy"), true);
   for (const url of [
     "http://cobranza.raon.uy",
     "javascript:alert(1)",
@@ -89,22 +106,22 @@ test("las demos solo pueden vivir en raon.uy por https y sin credenciales ni pue
   }
 });
 
+test("productos de un área conserva el orden y devuelve una lista vacía si el área no tiene productos", () => {
+  const lista = [
+    productoDePrueba("tres", "ciberseguridad"),
+    productoDePrueba("dos", "automatizacion"),
+    productoDePrueba("uno", "ciberseguridad"),
+  ];
+  assert.deepEqual(productosDeArea(lista, "ciberseguridad").map((producto) => producto.slug), ["tres", "uno"]);
+  assert.deepEqual(productosDeArea(lista, "otra"), []);
+});
+
 test("separar productos conserva el orden de cada grupo", () => {
-  const base = (slug: string, demo?: string) => ({
-    slug,
-    nombre: slug,
-    icono: "engranaje" as const,
-    resumen: slug,
-    puntos: [],
-    boton: "Consultar",
-    mensaje: { whatsapp: "Un mensaje suficientemente largo", asunto: "Consulta" },
-    ...(demo ? { demo } : {}),
-  });
   const separados = separarProductos([
-    base("uno", "https://uno.raon.uy"),
-    base("dos"),
-    base("tres", "https://tres.raon.uy"),
-    base("cuatro"),
+    productoDePrueba("uno", "automatizacion", "https://uno.raon.uy"),
+    productoDePrueba("dos", "automatizacion"),
+    productoDePrueba("tres", "automatizacion", "https://tres.raon.uy"),
+    productoDePrueba("cuatro", "automatizacion"),
   ]);
   assert.deepEqual(separados.conDemo.map((producto) => producto.slug), ["uno", "tres"]);
   assert.deepEqual(separados.sinDemo.map((producto) => producto.slug), ["dos", "cuatro"]);

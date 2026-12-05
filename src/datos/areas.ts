@@ -24,12 +24,12 @@ export const areas: readonly Area[] = [
   {
     slug: "ciberseguridad",
     nombre: "Ciberseguridad",
-    resumen: "Revisamos y vigilamos lo que más se ataca en una pyme: el correo, las contraseñas y las copias de seguridad.",
+    resumen: "Revisamos lo que más se ataca en una pyme: el correo, las contraseñas y las copias de seguridad. Y vigilamos tu dominio todos los días.",
     puntos: [
       "Revisión con informe claro, en español",
-      "Avisos de accesos sospechosos a tus cuentas",
-      "Copias de seguridad controladas",
-      "Protección contra mails falsos en tu nombre",
+      "Chequeo gratis de tu dominio y tu correo",
+      "Analizador de mensajes sospechosos",
+      "Vigilancia de tu dominio con avisos por mail",
     ],
     dato: "Revisión gratis para los primeros 10 negocios",
     verMas: "Ver ciberseguridad",

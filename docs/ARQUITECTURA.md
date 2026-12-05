@@ -68,10 +68,10 @@ Ejemplo: «Marketing» en `raon.uy/marketing`.
 
 ## Cómo sumar un producto
 
-Agregá una sola entrada en `src/datos/productos.ts`. Si lleva una URL `demo` válida, aparece arriba en la vitrina de `/automatizacion`; si no lleva `demo`, aparece en «Otras automatizaciones». La capa de aplicación prepara automáticamente el enlace de la demo y el contacto con el mensaje propio del producto.
+Agregá una sola entrada en `src/datos/productos.ts` con su `area`, el slug definido en `src/datos/areas.ts`. Si lleva `demo` con una URL válida y el texto del botón, aparece en la vitrina de su área. En automatización, los productos sin demo aparecen en «Otras automatizaciones». En ciberseguridad, todos llevan `demo` porque la página no tiene una sección para productos sin demo. La capa de aplicación prepara automáticamente el enlace externo y el contacto con el mensaje propio del producto.
 
 ## Decisiones
 
-- **Ilustraciones con datos propios.** El chat, el panel de deudas, el informe y los avisos de ejemplo (`presentacion/ilustraciones/`) son dibujos, como una imagen: sus nombres y montos de ejemplo viven con el dibujo y llevan la etiqueta «Ejemplo».
+- **Ilustraciones con datos propios.** El informe de revisión (`presentacion/ilustraciones/`) es un dibujo: sus hallazgos de ejemplo viven con el dibujo y llevan la etiqueta «Ejemplo».
 - **Sin dependencias para verificar capas.** El script es Node puro para que se pueda leer entero y no sume paquetes de terceros.
 - **Barras del panel en SVG.** El ancho va como atributo del SVG y no como estilo en línea, para cumplir la CSP.

@@ -13,7 +13,7 @@
 |---|---|---|
 | noche | `#05080D` | Fondo (el mismo del emblema) |
 | grafito | `#0D121B` | Superficie alternada entre secciones |
-| grafito-2 | `#151B26` | Superficies elevadas: teléfono, panel, tarjetas |
+| grafito-2 | `#151B26` | Superficies elevadas: panel, tarjetas |
 | borde | `#232B38` / `#343E4E` | Separadores y bordes de controles |
 | plata | `#E8ECF1` | Texto principal (16,9:1) |
 | acero | `#A3AEBD` | Texto secundario (8,9:1) |
@@ -73,12 +73,14 @@ Una portada de marca y una landing por área (`src/config/areas.ts`).
 |---|---|---|---|---|
 | inicio | Revisión gratis para 10 negocios | Informe de revisión (ejemplo) | 1 | Los hallazgos aparecen en orden al cargar |
 | revision | Las 6 áreas que revisamos | Íconos de línea | 1 | — |
-| vigilancia | Vigilancia mensual | Avisos por WhatsApp (ejemplo) | 1 | Los avisos llegan al bajar |
+| herramientas | Chequeo de dominio y correo, analizador de phishing y demo de vigilancia | Tres cards compartidas con automatización, sobre fondo noche | 1 o más | — |
 | empezar | Cómo trabajamos + cómo cuidamos tu información | Pasos numerados | 1 | — |
 | preguntas | Preguntas frecuentes | — | 1 | — |
 | contacto | Frase de marca + revisión gratis | Emblema | 1 | — |
 
-**A confirmar con JuanMa (compromisos escritos en `/ciberseguridad`):** «Nunca te pedimos contraseñas por mail ni por WhatsApp», «Pedimos solo los accesos que hacen falta, y los cerrás al terminar», «No guardamos contraseñas de tu empresa», «Te avisamos en el momento si aparece algo urgente» y que la vigilancia cubre Google Workspace y Microsoft 365.
+La vitrina muestra las tres cards en una fila desde 1100 px y en una columna por debajo. Los botones abren cada herramienta en otra pestaña. El informe del hero conserva su animación de entrada.
+
+**A confirmar con JuanMa (compromisos escritos en `/ciberseguridad`):** «Nunca te pedimos contraseñas por mail ni por WhatsApp», «Pedimos solo los accesos que hacen falta, y los cerrás al terminar», «No guardamos contraseñas de tu empresa» y «Te avisamos en el momento si aparece algo urgente».
 
 ## Pasada 2 (qué cambió y por qué)
 

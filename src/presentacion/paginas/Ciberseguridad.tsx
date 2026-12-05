@@ -1,15 +1,17 @@
 // CAPA DE PRESENTACIÓN — landing de ciberseguridad (raon.uy/ciberseguridad).
 
-import type { PaginaCiberseguridad } from "@/dominio/paginas";
+import type { ContenidoCiberseguridad } from "@/aplicacion/paginas";
 import { BotonAccion } from "@/presentacion/componentes/Enlaces";
 import { Cabecera } from "@/presentacion/estructura/Cabecera";
 import { Cierre } from "@/presentacion/estructura/Cierre";
 import { Pie } from "@/presentacion/estructura/Pie";
-import { AlertasSeguridad, InformeRevision } from "@/presentacion/ilustraciones/Seguridad";
+import { InformeRevision } from "@/presentacion/ilustraciones/Seguridad";
 import { EncabezadoDeSeccion, HeroDeArea, ListaCheck, ListaDeItems, Pasos, Preguntas } from "@/presentacion/secciones/Comunes";
+import { VitrinaConDemo } from "@/presentacion/secciones/VitrinaConDemo";
 
-export function Ciberseguridad({ contenido }: { contenido: PaginaCiberseguridad }) {
-  const { accion, revision, vigilancia, empezar } = contenido;
+export function Ciberseguridad({ contenido }: { contenido: ContenidoCiberseguridad }) {
+  const { pagina, productos } = contenido;
+  const { accion, revision, herramientas, empezar } = pagina;
 
   return (
     <>
@@ -17,7 +19,7 @@ export function Ciberseguridad({ contenido }: { contenido: PaginaCiberseguridad 
 
       <main id="contenido">
         {/* Inicio: qué es + el informe que recibe el cliente */}
-        <HeroDeArea contenido={contenido.hero} accion={accion} conPanel>
+        <HeroDeArea contenido={pagina.hero} accion={accion} conPanel>
           <InformeRevision />
         </HeroDeArea>
 
@@ -29,17 +31,10 @@ export function Ciberseguridad({ contenido }: { contenido: PaginaCiberseguridad 
           </div>
         </section>
 
-        {/* Vigilancia mensual */}
-        <section id="vigilancia" aria-labelledby="t-vigilancia" className="pantalla">
-          <div className="wrap dos-columnas">
-            <div className="columna">
-              <h2 id="t-vigilancia" className="titulo-seccion">{vigilancia.titulo}</h2>
-              <p className="bajada-seccion">{vigilancia.bajada}</p>
-              <ListaCheck items={vigilancia.lista} />
-            </div>
-            <div className="hero-producto">
-              <AlertasSeguridad />
-            </div>
+        <section id="herramientas" aria-labelledby="t-herramientas" className="pantalla seccion-cards">
+          <div className="wrap columna">
+            <EncabezadoDeSeccion id="t-herramientas" contenido={herramientas} />
+            <VitrinaConDemo productos={productos.conDemo} />
           </div>
         </section>
 
@@ -56,9 +51,9 @@ export function Ciberseguridad({ contenido }: { contenido: PaginaCiberseguridad 
           </div>
         </section>
 
-        <Preguntas items={contenido.preguntas} />
+        <Preguntas items={pagina.preguntas} />
 
-        <Cierre accion={accion} contenido={contenido.cierre} />
+        <Cierre accion={accion} contenido={pagina.cierre} />
       </main>
 
       <Pie accion={accion} />

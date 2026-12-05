@@ -5,7 +5,7 @@ import { Ciberseguridad } from "@/presentacion/paginas/Ciberseguridad";
 
 const contenido = contenidoDeCiberseguridad();
 
-export const metadata: Metadata = metadatosDePagina(contenido.metadatos);
+export const metadata: Metadata = metadatosDePagina(contenido.pagina.metadatos);
 
 export default function Pagina() {
   return <Ciberseguridad contenido={contenido} />;
