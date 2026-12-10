@@ -105,10 +105,10 @@ export const productos = [
     ],
     nota: { destacado: "Solo información pública:", texto: "no guardamos lo que escribís" },
     demo: { url: "https://chequeo.raon.uy", texto: "Revisar mi dominio" },
-    boton: "Pedir la revisión completa",
+    boton: "Quiero ayuda para arreglarlo",
     mensaje: {
-      whatsapp: "Hola RAON, hice el chequeo de mi dominio y quiero la revisión completa gratis.",
-      asunto: "Quiero la revisión completa de mi dominio",
+      whatsapp: "Hola RAON, hice el chequeo de mi dominio y quiero ayuda para arreglar lo que salió.",
+      asunto: "Ayuda con el chequeo de mi dominio",
     },
   },
   {

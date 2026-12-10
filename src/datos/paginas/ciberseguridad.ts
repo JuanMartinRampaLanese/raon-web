@@ -6,19 +6,19 @@ import { acciones } from "../acciones.ts";
 export const ciberseguridad: PaginaCiberseguridad = {
   metadatos: {
     ruta: "/ciberseguridad",
-    titulo: "Ciberseguridad para pymes en Uruguay — Revisión gratis | RAON",
+    titulo: "Ciberseguridad para pymes en Uruguay | RAON",
     descripcion:
-      "Revisión de seguridad gratis para los primeros 10 negocios, chequeo de dominio y correo, analizador de phishing y vigilancia de tu dominio. Para pymes en Uruguay.",
+      "Revisión de seguridad para pymes en Uruguay: correo, contraseñas y copias. Chequeo de dominio y analizador de phishing gratis, y vigilancia diaria de tu dominio.",
   },
-  accion: acciones.revision,
+  accion: acciones.charla,
 
   hero: {
     titulo: "Ciberseguridad para pymes en Uruguay",
     bajada:
       "Revisamos el correo, las contraseñas y las copias de seguridad de tu negocio, y te dejamos un informe claro, en español, con lo urgente primero.",
     puntos: [
-      { destacado: "Revisión gratis", texto: "para los primeros 10 negocios" },
-      { texto: "El informe es tuyo aunque no contrates nada" },
+      { destacado: "Herramientas gratis", texto: "para revisar tu dominio o un mensaje sospechoso" },
+      { texto: "Nunca te pedimos contraseñas por mail ni por WhatsApp" },
       { texto: "Para equipos con Gmail, Google Workspace o Microsoft 365" },
     ],
     secundario: { texto: "Probar las herramientas", ancla: "#herramientas" },
@@ -44,7 +44,7 @@ export const ciberseguridad: PaginaCiberseguridad = {
 
   empezar: {
     titulo: "Cómo trabajamos",
-    bajada: "Arrancamos por la revisión gratis. Después decidís vos.",
+    bajada: "Arrancamos por una charla corta. Después decidís vos.",
     pasos: [
       { titulo: "Charla de 15 minutos", texto: "Me contás qué usan: correo, computadoras y dónde guardan los archivos. Sin compromiso." },
       { titulo: "Revisión", texto: "Revisamos juntos las 6 áreas. Nunca te pedimos contraseñas por mail ni por WhatsApp." },
@@ -62,8 +62,7 @@ export const ciberseguridad: PaginaCiberseguridad = {
   },
 
   preguntas: [
-    { pregunta: "¿La revisión gratis tiene letra chica?", respuesta: "No. Revisamos, te dejo el informe y es tuyo aunque no contrates nada. Si después querés que lo vigilemos todos los meses, lo hablamos." },
-    { pregunta: "¿Por qué es gratis?", respuesta: "Es la mejor forma de que veas cómo trabajamos. Es solo para los primeros 10 negocios." },
+    { pregunta: "¿Cuánto cuesta la revisión?", respuesta: "Lo hablamos en la charla de 15 minutos, según lo que necesite tu negocio." },
     { pregunta: "¿Sirve si somos pocos?", respuesta: "Sí. A las pymes las atacan por el mismo lado que a las grandes, el correo y las contraseñas, y suelen tener menos defensas." },
     { pregunta: "¿Tengo que darles mis contraseñas?", respuesta: "No. La revisión la hacemos con vos y los cambios los hacés vos, o nos das un acceso temporal que cerrás al terminar." },
     { pregunta: "¿Y si aparece algo urgente?", respuesta: "Te avisamos en el momento, sin esperar al informe, y te decimos cómo cerrarlo." },
@@ -73,6 +72,6 @@ export const ciberseguridad: PaginaCiberseguridad = {
 
   cierre: {
     titulo: "Cerrá las puertas antes de que alguien entre.",
-    bajada: "Revisión gratis para los primeros 10 negocios. El informe es tuyo aunque no contrates nada.",
+    bajada: "En 15 minutos vemos qué conviene proteger primero en tu negocio. Sin compromiso.",
   },
 };

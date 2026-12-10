@@ -2,7 +2,7 @@
 
 **Tipo:** Software (cobranza automática que RAON instala y opera para pymes), con la marca como protagonista del hero.
 **Qué y a quién:** recordatorios de cobro por WhatsApp y mail, conciliación bancaria y ciberseguridad para estudios contables, administradoras de edificios e inmobiliarias de Uruguay.
-**Acción principal (una por página):** portada y automatización «Pedir una charla de 15 min», ciberseguridad «Pedir revisión gratis». Misma redacción en menú, hero, cierre y barra del celular de cada página.
+**Acción principal:** «Pedir una charla de 15 min» en toda la web. Misma redacción en menú, hero, cierre y barra del celular.
 **Material real:** el emblema Seraphos (alas de plata, anillo de cobre, fondo negro) usado tal cual, wordmark RAON, contacto@raon.uy, WhatsApp (pendiente), textos de las plantillas del producto. Sin fotos, precios ni testimonios todavía.
 
 ## Sistema visual
@@ -34,7 +34,7 @@ El aviso usa el cobre. Los estados del producto se muestran con fondo tenue y te
 │                                R  A  O  N                                      │
 │              Automatización y ciberseguridad para pymes en Uruguay             │
 │                       subtítulo  ·  [Pedir charla]  [Ver las demos]            │
-│                   ✓ Prueba de 24 h sin costo   ✓ Revisión de seguridad gratis   │
+│            ✓ Prueba de 24 h sin costo   ✓ Herramientas de seguridad gratis      │
 └────────────────────────────────────────────────────────────────────────────────┘
 ┌─ Productos con demo: cobranza y conciliación, dos cards por fila ──────────────┐
 ```
@@ -52,8 +52,8 @@ Una portada de marca y una landing por área (`src/config/areas.ts`).
 
 | id | Idea | Imagen | Alto | Momento |
 |---|---|---|---|---|
-| inicio | La marca + las dos ofertas | Emblema grande y wordmark | 1 | Entra una vez y un destello cruza las alas 3 veces |
-| areas | Una tarjeta por área con su oferta | Íconos de línea | 1 | — |
+| inicio | La marca, la prueba de cobranza y las herramientas de seguridad gratis | Emblema grande y wordmark | 1 | Entra una vez y un destello cruza las alas 3 veces |
+| areas | Una tarjeta por área con su dato destacado | Íconos de línea | 1 | — |
 | contacto | Charla de 15 min + canales de contacto | Emblema | 1 | — |
 
 **`/automatizacion`**
@@ -71,12 +71,12 @@ Una portada de marca y una landing por área (`src/config/areas.ts`).
 
 | id | Idea | Imagen | Alto | Momento |
 |---|---|---|---|---|
-| inicio | Revisión gratis para 10 negocios | Informe de revisión (ejemplo) | 1 | Los hallazgos aparecen en orden al cargar |
+| inicio | Revisión de seguridad, charla de 15 min y herramientas gratis | Informe de revisión (ejemplo) | 1 | Los hallazgos aparecen en orden al cargar |
 | revision | Las 6 áreas que revisamos | Íconos de línea | 1 | — |
-| herramientas | Chequeo de dominio y correo, analizador de phishing y demo de vigilancia | Tres cards compartidas con automatización, sobre fondo noche | 1 o más | — |
-| empezar | Cómo trabajamos + cómo cuidamos tu información | Pasos numerados | 1 | — |
+| herramientas | Chequeo de dominio y correo y analizador de phishing gratis, más una demo de vigilancia | Tres cards compartidas con automatización, sobre fondo noche | 1 o más | — |
+| empezar | Cómo trabajamos desde la charla inicial y cómo cuidamos tu información | Pasos numerados | 1 | — |
 | preguntas | Preguntas frecuentes | — | 1 | — |
-| contacto | Frase de marca + revisión gratis | Emblema | 1 | — |
+| contacto | Frase de marca y charla de 15 min sin compromiso | Emblema | 1 | — |
 
 La vitrina muestra las tres cards en una fila desde 1100 px y en una columna por debajo. Los botones abren cada herramienta en otra pestaña. El informe del hero conserva su animación de entrada.
 

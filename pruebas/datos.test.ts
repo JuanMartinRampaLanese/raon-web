@@ -3,10 +3,14 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 import { esEmailValido, esWhatsappValido } from "../src/dominio/contacto.ts";
 import { esSlugValido } from "../src/dominio/area.ts";
 import { esUrlDeDemoValida } from "../src/dominio/producto.ts";
 import { esUrlSegura } from "../src/dominio/sitio.ts";
+import { acciones } from "../src/datos/acciones.ts";
 import { sitio } from "../src/datos/sitio.ts";
 import { mensajes } from "../src/datos/mensajes.ts";
 import { areas } from "../src/datos/areas.ts";
@@ -54,6 +58,23 @@ test("cada página tiene metadatos completos y rutas únicas", () => {
 test("las landings de cada área existen en la lista de áreas", () => {
   for (const pagina of [automatizacion, ciberseguridad]) {
     assert.ok(areas.some((a) => `/${a.slug}` === pagina.metadatos.ruta), `${pagina.metadatos.ruta} no está en areas.ts`);
+  }
+});
+
+test("ciberseguridad usa la acción de charla en la landing y en el área", () => {
+  assert.equal(ciberseguridad.accion, acciones.charla);
+  assert.equal(areas.find((area) => area.slug === "ciberseguridad")?.accion, acciones.charla);
+});
+
+test("los datos públicos no ofrecen una revisión gratuita", () => {
+  const carpeta = fileURLToPath(new URL("../src/datos/", import.meta.url));
+  const frases = /\brevisi[oó]n\s+(?:de\s+seguridad\s+|completa\s+)?gratis\b|\bprimeros\s+10\b/iu;
+
+  for (const entrada of readdirSync(carpeta, { recursive: true, withFileTypes: true })) {
+    if (!entrada.isFile()) continue;
+    const archivo = join(entrada.parentPath, entrada.name);
+    if (archivo === join(carpeta, "paginas", "privacidad.ts")) continue;
+    assert.doesNotMatch(readFileSync(archivo, "utf8"), frases, `oferta de revisión en ${relative(carpeta, archivo)}`);
   }
 });
 

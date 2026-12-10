@@ -31,9 +31,9 @@ export const areas: readonly Area[] = [
       "Analizador de mensajes sospechosos",
       "Vigilancia de tu dominio con avisos por mail",
     ],
-    dato: "Revisión gratis para los primeros 10 negocios",
+    dato: "Chequeo de dominio y analizador de phishing gratis",
     verMas: "Ver ciberseguridad",
-    accion: acciones.revision,
+    accion: acciones.charla,
     icono: "escudo",
   },
 ];
