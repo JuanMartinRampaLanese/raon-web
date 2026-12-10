@@ -8,7 +8,7 @@ import type {
 } from "../dominio/paginas.ts";
 import type { Producto } from "../dominio/producto.ts";
 import { enlaceDeContacto } from "../dominio/contacto.ts";
-import { separarProductos } from "../dominio/producto.ts";
+import { productosDeArea, separarProductos } from "../dominio/producto.ts";
 import { automatizacion } from "../datos/paginas/automatizacion.ts";
 import { ciberseguridad } from "../datos/paginas/ciberseguridad.ts";
 import { noEncontrada } from "../datos/paginas/no-encontrada.ts";
@@ -17,40 +17,47 @@ import { privacidad } from "../datos/paginas/privacidad.ts";
 import { productos } from "../datos/productos.ts";
 import { sitio } from "../datos/sitio.ts";
 
+export { textosDeVitrina } from "../datos/productos.ts";
+
 export type ProductoListo = Omit<Producto, "demo" | "mensaje"> & {
   contacto: Enlace;
-  demo?: Enlace;
+  demo?: Enlace & { texto: string };
 };
 
-export type ContenidoAutomatizacion = {
-  pagina: PaginaAutomatizacion;
-  productos: {
-    conDemo: ProductoListo[];
-    sinDemo: ProductoListo[];
-  };
+type ProductosListos = {
+  conDemo: ProductoListo[];
+  sinDemo: ProductoListo[];
 };
+
+export type ContenidoAutomatizacion = { pagina: PaginaAutomatizacion; productos: ProductosListos };
+export type ContenidoCiberseguridad = { pagina: PaginaCiberseguridad; productos: ProductosListos };
 
 function productoListo(producto: Producto): ProductoListo {
   const { demo, mensaje, ...contenido } = producto;
   return {
     ...contenido,
     contacto: enlaceDeContacto(sitio, mensaje),
-    ...(demo ? { demo: { href: demo, externo: true } } : {}),
+    ...(demo ? { demo: { href: demo.url, texto: demo.texto, externo: true } } : {}),
+  };
+}
+
+function productosListosDeArea(area: string): ProductosListos {
+  const { conDemo, sinDemo } = separarProductos(productosDeArea(productos, area));
+  return {
+    conDemo: conDemo.map(productoListo),
+    sinDemo: sinDemo.map(productoListo),
   };
 }
 
 export const contenidoDePortada = (): PaginaPortada => portada;
-export function contenidoDeAutomatizacion(): ContenidoAutomatizacion {
-  const separados = separarProductos(productos);
-  return {
-    pagina: automatizacion,
-    productos: {
-      conDemo: separados.conDemo.map(productoListo),
-      sinDemo: separados.sinDemo.map(productoListo),
-    },
-  };
-}
-export const contenidoDeCiberseguridad = (): PaginaCiberseguridad => ciberseguridad;
+export const contenidoDeAutomatizacion = (): ContenidoAutomatizacion => ({
+  pagina: automatizacion,
+  productos: productosListosDeArea("automatizacion"),
+});
+export const contenidoDeCiberseguridad = (): ContenidoCiberseguridad => ({
+  pagina: ciberseguridad,
+  productos: productosListosDeArea("ciberseguridad"),
+});
 export const contenidoDePrivacidad = (): PaginaPrivacidad => privacidad;
 export const contenidoDeNoEncontrada = (): PaginaNoEncontrada => noEncontrada;
 

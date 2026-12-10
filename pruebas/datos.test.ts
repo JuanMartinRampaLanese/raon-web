@@ -3,10 +3,14 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readdirSync, readFileSync } from "node:fs";
+import { join, relative } from "node:path";
+import { fileURLToPath } from "node:url";
 import { esEmailValido, esWhatsappValido } from "../src/dominio/contacto.ts";
 import { esSlugValido } from "../src/dominio/area.ts";
 import { esUrlDeDemoValida } from "../src/dominio/producto.ts";
 import { esUrlSegura } from "../src/dominio/sitio.ts";
+import { acciones } from "../src/datos/acciones.ts";
 import { sitio } from "../src/datos/sitio.ts";
 import { mensajes } from "../src/datos/mensajes.ts";
 import { areas } from "../src/datos/areas.ts";
@@ -57,21 +61,46 @@ test("las landings de cada área existen en la lista de áreas", () => {
   }
 });
 
+test("ciberseguridad usa la acción de charla en la landing y en el área", () => {
+  assert.equal(ciberseguridad.accion, acciones.charla);
+  assert.equal(areas.find((area) => area.slug === "ciberseguridad")?.accion, acciones.charla);
+});
+
+test("los datos públicos no ofrecen una revisión gratuita", () => {
+  const carpeta = fileURLToPath(new URL("../src/datos/", import.meta.url));
+  const frases = /\brevisi[oó]n\s+(?:de\s+seguridad\s+|completa\s+)?gratis\b|\bprimeros\s+10\b/iu;
+
+  for (const entrada of readdirSync(carpeta, { recursive: true, withFileTypes: true })) {
+    if (!entrada.isFile()) continue;
+    const archivo = join(entrada.parentPath, entrada.name);
+    if (archivo === join(carpeta, "paginas", "privacidad.ts")) continue;
+    assert.doesNotMatch(readFileSync(archivo, "utf8"), frases, `oferta de revisión en ${relative(carpeta, archivo)}`);
+  }
+});
+
 test("la política de privacidad tiene el apartado de contacto al que apunta el menú", () => {
   assert.ok(privacidad.apartados.some((a) => a.id === "contacto"));
 });
 
-test("productos: slugs únicos, demos seguras y contenido de contacto completo", () => {
+test("productos: área válida, slugs únicos, demos seguras y contacto completo", () => {
   const slugs = productos.map((producto) => producto.slug);
   assert.equal(new Set(slugs).size, slugs.length, "hay slugs de producto repetidos");
   for (const producto of productos) {
     assert.ok(esSlugValido(producto.slug), `slug de producto inválido: ${producto.slug}`);
+    assert.ok(areas.some((area) => area.slug === producto.area), `área inválida de ${producto.slug}: ${producto.area}`);
     if ("demo" in producto) {
-      assert.ok(esUrlDeDemoValida(producto.demo), `demo inválida: ${producto.demo}`);
+      assert.ok(esUrlDeDemoValida(producto.demo.url), `demo inválida: ${producto.demo.url}`);
+      assert.ok(producto.demo.texto.trim().length > 0, `falta el texto de la demo de ${producto.slug}`);
       assert.ok([3, 4].includes(producto.puntos.length), `${producto.slug} debe tener 3 o 4 puntos`);
     }
     assert.ok(producto.boton.trim().length > 0, `falta el botón de ${producto.slug}`);
     assert.ok(producto.mensaje.whatsapp.trim().length > 0, `falta el WhatsApp de ${producto.slug}`);
     assert.ok(producto.mensaje.asunto.trim().length > 0, `falta el asunto de ${producto.slug}`);
+  }
+});
+
+test("todos los productos de ciberseguridad tienen demo", () => {
+  for (const producto of productos.filter((producto) => producto.area === "ciberseguridad")) {
+    assert.ok("demo" in producto, `falta la demo de ${producto.slug}`);
   }
 });

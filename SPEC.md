@@ -3,7 +3,7 @@
 Web pública de **RAON**, agencia de automatización e IA para pymes de Uruguay.
 Dominio: **https://raon.uy** (raon.com.uy redirige acá). Hosting: **Netlify** (plan gratis: permite uso comercial; el plan gratis de Vercel no). Si algún día se pasa a Vercel Pro, solo cambia la sección 7. DNS y mail: **Cloudflare**.
 
-El objetivo de la página es uno solo: **que el visitante escriba por WhatsApp o mail** para pedir la prueba de 24 h de cobranza automática o la revisión de seguridad gratis.
+El objetivo de la página es **que el visitante escriba por WhatsApp o mail** para pedir una charla de 15 min o la prueba de 24 h de cobranza automática.
 
 ---
 
@@ -36,8 +36,8 @@ export const sitio: Sitio = {
 
 `npm run pruebas` falla si el mail, el número o la URL no son válidos.
 
-- Cada página tiene **una acción principal** (`src/datos/acciones.ts`) que se escribe igual en el menú, el hero, el cierre y la barra del celular: portada y automatización «Pedir una charla de 15 min», ciberseguridad «Pedir revisión gratis».
-- Las acciones generales abren WhatsApp con un **mensaje precargado** según su motivo (charla, revisión de seguridad o consulta general), en `src/datos/mensajes.ts`. Cada producto tiene su mensaje propio en `src/datos/productos.ts`. Si `whatsapp` está vacío, abren el mail con el asunto ya escrito.
+- La acción principal de todas las páginas (`src/datos/acciones.ts`) es «Pedir una charla de 15 min». Se escribe igual en el menú, el hero, el cierre y la barra del celular.
+- Las acciones generales abren WhatsApp con un **mensaje precargado** según su motivo (charla o consulta general), en `src/datos/mensajes.ts`. Cada producto tiene su mensaje propio en `src/datos/productos.ts`. Si `whatsapp` está vacío, abren el mail con el asunto ya escrito.
 
 ## 3. Páginas: una por área
 
@@ -46,8 +46,8 @@ La web es una portada de marca más **una landing por área**. Las áreas viven 
 ### `/` — Portada (la marca)
 | Ancla | Contenido |
 |---|---|
-| `#inicio` | Emblema grande, wordmark RAON, H1 «Automatización y ciberseguridad para pymes en Uruguay», subtítulo, botones «Pedir una charla de 15 min» y «Ver servicios», y las dos ofertas (prueba de 24 h y revisión gratis) |
-| `#areas` | «Servicios de RAON»: una tarjeta por área (resumen, 4 puntos, la oferta y el botón a su página) |
+| `#inicio` | Emblema grande, wordmark RAON, H1 «Automatización y ciberseguridad para pymes en Uruguay», subtítulo, botones «Pedir una charla de 15 min» y «Ver servicios», prueba de 24 h de cobranza y herramientas de seguridad gratis |
+| `#areas` | «Servicios de RAON»: una tarjeta por área con resumen, 4 puntos, un dato destacado y el botón a su página |
 | `#contacto` | «Menos tareas repetidas, menos puertas abiertas.», charla de 15 min y canales de mail/WhatsApp |
 
 ### `/automatizacion`
@@ -63,12 +63,12 @@ La web es una portada de marca más **una landing por área**. Las áreas viven 
 ### `/ciberseguridad`
 | Ancla | Contenido |
 |---|---|
-| `#inicio` | H1 «Ciberseguridad para pymes en Uruguay», qué revisamos, 3 datos y un informe de revisión de ejemplo |
+| `#inicio` | H1 «Ciberseguridad para pymes en Uruguay», qué revisamos, 3 datos, un informe de revisión de ejemplo, acción «Pedir una charla de 15 min» y enlace a las herramientas |
 | `#revision` | «Qué revisamos»: las 6 áreas (dos pasos, contraseñas filtradas, copias, SPF/DKIM/DMARC, equipos, ex empleados) |
-| `#vigilancia` | «Vigilancia mensual»: qué se vigila + avisos de ejemplo por WhatsApp |
-| `#empezar` | «Cómo trabajamos»: 3 pasos + cómo cuidamos tu información (Ley 18.331) |
-| `#preguntas` | 6 preguntas frecuentes |
-| `#contacto` | «Cerrá las puertas antes de que alguien entre.», revisión gratis para 10 negocios |
+| `#herramientas` | «Probá nuestras herramientas»: chequeo de dominio y correo y analizador de phishing gratis, más una demo de vigilancia mensual |
+| `#empezar` | «Cómo trabajamos»: 3 pasos desde la charla inicial y cómo cuidamos tu información (Ley 18.331) |
+| `#preguntas` | 6 preguntas frecuentes, empezando por «¿Cuánto cuesta la revisión?» |
+| `#contacto` | «Cerrá las puertas antes de que alguien entre.», charla de 15 min sin compromiso |
 
 ### `/privacidad`
 Política de privacidad (Ley 18.331): responsable, qué pasa al visitar la web (sin formularios, cookies, analítica ni terceros; Netlify registra datos técnicos), qué pasa al escribir por WhatsApp o mail, derechos y cómo ejercerlos, reclamo ante la URCDP. Enlazada en el pie e incluida en el sitemap. Textos en `src/datos/paginas/privacidad.ts`: **JuanMa los revisa antes de publicar.**
@@ -77,7 +77,7 @@ Política de privacidad (Ley 18.331): responsable, qué pasa al visitar la web (
 Paso a paso, capa por capa, en **`docs/ARQUITECTURA.md`** («Cómo sumar un área nueva»). La portada, el menú, el pie y el sitemap la muestran solos.
 
 ### Cómo sumar un producto
-Agregá una entrada en **`src/datos/productos.ts`**. Si tiene `demo`, sale en la vitrina superior; si no, en «Otras automatizaciones». El detalle está en `docs/ARQUITECTURA.md` («Cómo sumar un producto»).
+Agregá una entrada en **`src/datos/productos.ts`** con su `area`. Si tiene `demo`, sale en la vitrina de su área. En automatización, los productos sin demo aparecen en «Otras automatizaciones». En ciberseguridad, todos llevan `demo`. El detalle está en `docs/ARQUITECTURA.md` («Cómo sumar un producto»).
 
 A 1024 px o más de ancho, cada sección mide una pantalla debajo de la cabecera; las secciones con cards pueden crecer si se agregan productos. No inventar cifras, clientes ni testimonios: los montos, nombres y hallazgos de las interfaces son ejemplos y llevan la etiqueta «Ejemplo».
 
@@ -85,12 +85,12 @@ A 1024 px o más de ancho, cada sección mide una pantalla debajo de la cabecera
 
 El plan completo está en `docs/PLAN-DISENO.md`.
 
-- **Paleta = el logo (tema oscuro):** noche `#05080D` (fondo, el del emblema), grafito `#0D121B` (sección alternada), grafito-2 `#151B26` (teléfono, panel), plata `#E8ECF1` (texto), acero `#A3AEBD` (texto secundario), cobre `#C9965B` (único acento: acción principal con texto noche, checks), verde `#3BC68D` (pagó), rojo `#F07070` (vencido / llamar); el aviso usa el cobre. Colores solo como variables en `globales.css`.
+- **Paleta = el logo (tema oscuro):** noche `#05080D` (fondo, el del emblema), grafito `#0D121B` (sección alternada), grafito-2 `#151B26` (panel y tarjetas), plata `#E8ECF1` (texto), acero `#A3AEBD` (texto secundario), cobre `#C9965B` (único acento: acción principal con texto noche, checks), verde `#3BC68D` (pagó), rojo `#F07070` (vencido / llamar); el aviso usa el cobre. Colores solo como variables en `globales.css`.
 - **Tipografía:** Mona Sans. Títulos expandidos (`font-stretch: 112%`) y pesados; texto a 17 px. Wordmark RAON en plata metálica con espaciado 0,3 em. Cifras proporcionales (las tabulares de Mona Sans parecen monoespaciadas).
-- **Radios:** 6 px chips internos, 10 px botones, 18 px paneles, 40 px el teléfono.
+- **Radios:** 6 px chips internos, 10 px botones, 18 px paneles.
 - **Logo:** el emblema Seraphos tal cual, sin redibujar (`src/presentacion/componentes/Emblema.tsx`, archivos en `public/marca/`), favicon `src/app/icon.png` e ícono de iPhone `src/app/apple-icon.png`. Si aparece el archivo original en alta resolución, reemplazar `public/marca/emblema.webp`. La mascota queda para más adelante.
 - **Celular:** menú a pantalla completa, botones a ancho completo y barra fija con la acción principal de cada página, que aparece después del hero.
-- **Movimiento:** en la portada el hero entra una vez al cargar y un destello metálico cruza las alas del emblema 3 veces (máscara con la forma del logo, solo `transform`). En automatización entra el texto del hero; en ciberseguridad el informe se arma en orden y los avisos de vigilancia llegan al bajar (CSS `animation-timeline`, sin JS). Con `prefers-reduced-motion` quedan solo fundidos. Nada de fade al hacer scroll en las secciones.
+- **Movimiento:** en la portada el hero entra una vez al cargar y un destello metálico cruza las alas del emblema 3 veces (máscara con la forma del logo, solo `transform`). En automatización entra el texto del hero. En ciberseguridad el informe del hero se arma en orden al cargar. Con `prefers-reduced-motion` quedan solo fundidos. Nada de fade al hacer scroll en las secciones.
 
 ## 5. SEO y redes
 
@@ -114,7 +114,7 @@ Demás headers en `next.config.ts` para todas las rutas:
 - `Strict-Transport-Security: max-age=31536000; includeSubDomains`
 - `X-Content-Type-Options: nosniff`
 - `Referrer-Policy: strict-origin-when-cross-origin`
-- `Permissions-Policy: camera=(), microphone=(), geolocation=(), browsing-topics=()`
+- `Permissions-Policy: camera=(), microphone=(), geolocation=()`
 - `X-Frame-Options: DENY`
 - `Cross-Origin-Opener-Policy: same-origin`
 - `poweredByHeader: false`
@@ -136,6 +136,9 @@ El proceso que mantiene todo esto en el tiempo (dependencias, CI, cuentas y DNS)
    - DNS: registros `A` para `@` y `www` apuntando a `192.0.2.1` con la **nube naranja (Proxied)**. Es una IP de relleno: Cloudflare responde la redirección antes de llegar ahí.
    - Rules → Redirect Rules → Create rule → Wildcard pattern. Request URL: `https://*raon.com.uy/*`. Target URL: `https://raon.uy/${2}`. Status 301. Marcar "Preserve query string".
 7. Demos: `conciliacion.raon.uy` y `cobranza.raon.uy` son proyectos de Vercel aparte (repos `raon-conciliacion-bancaria` y `raon-cobranza-automatica`, `NEXT_PUBLIC_DEMO_MODE=true`), con CNAME en Cloudflare en DNS only. Si un cliente compra el producto, su versión real va en otro hosting.
+   - `chequeo.raon.uy` (repo `raon-chequeo-dominio`) y `analizador.raon.uy` (repo `raon-analizador-phishing`) son herramientas reales y gratis.
+   - `vigilancia.raon.uy` (repo `raon-vigilancia`, `NEXT_PUBLIC_DEMO_MODE=true`) muestra una demo. La vigilancia real corre en Netlify y su panel es solo para RAON.
+   - Los tres proyectos de ciberseguridad se publican en Vercel, con CNAME en Cloudflare en DNS only.
 
 ## 8. Fases
 
@@ -169,7 +172,7 @@ Los headers protegen la página; esta fase protege todo lo que la rodea (depende
 - [ ] Cloudflare → raon.uy y raon.com.uy → DNS → Settings: activar DNSSEC y cargar el registro DS que da Cloudflare en el registrador.
 - [ ] Cloudflare → raon.uy → DNS: el CAA tiene que permitir a la autoridad que emite los certificados de Netlify (la web) y de Vercel (las demos); las dos usan Let's Encrypt. Confirmarlo en los certificados activos antes de agregar `0 issue "letsencrypt.org"`.
 - [ ] Cloudflare → raon.com.uy → DNS (este dominio no manda mail): TXT `@` → `v=spf1 -all` y TXT `_dmarc` → `v=DMARC1; p=reject; sp=reject; adkim=s; aspf=s`. Así nadie puede mandar mails haciéndose pasar por él.
-- [ ] raon.uy (sí manda mail): verificar que existan SPF, DKIM y DMARC, sin tocar lo que ya funciona. Es lo mismo que la revisión gratis le revisa a los clientes.
+- [ ] raon.uy (sí manda mail): verificar que existan SPF, DKIM y DMARC, sin tocar lo que ya funciona. Es lo mismo que el chequeo de dominio muestra para cualquier dominio.
 
 ### Fase 2 — Publicar
 - [x] Repo en GitHub
@@ -182,12 +185,16 @@ Los headers protegen la página; esta fase protege todo lo que la rodea (depende
 ### Fase 3 — Mejoras (después de los primeros clientes)
 - [ ] Video demo de 2 min de cobranza embebido (autoalojado, sin YouTube, para no romper la CSP)
 - [x] Link a las demos online de cobranza y conciliación
+- [x] Links a las herramientas de ciberseguridad (chequeo, analizador y demo de vigilancia).
 - [ ] Testimonios reales (solo con permiso por escrito)
 
 ---
 
 ## Registro de avances
 
+- **10/12/2026** — Se quitó `browsing-topics=()` de `Permissions-Policy`. Se comprobó con el build de producción que el aviso desapareció de la consola de Chrome en `/`, `/automatizacion` y `/ciberseguridad`.
+- **10/12/2026** — Se retiró la oferta pública de revisión sin costo. La revisión sigue como servicio y «Pedir una charla de 15 min» es la acción principal en toda la web. El chequeo y el analizador siguen siendo gratis y se mantiene la prueba de cobranza de 24 horas. Se actualizaron los metadatos, la portada, la landing y el contacto del chequeo. Se agregó una prueba que busca las frases de la oferta anterior en los datos públicos. Se verificaron los textos en `/`, `/automatizacion` y `/ciberseguridad` a 390 y 1440 px, junto con el menú y la barra móvil de ciberseguridad. La consola quedó libre de errores de CSP. Chrome avisó que no reconoce `browsing-topics` en el encabezado `Permissions-Policy` existente.
+- **05/12/2026** — `/ciberseguridad` comparte la vitrina de `/automatizacion` y muestra el chequeo, el analizador y la demo de vigilancia. Los productos se agrupan por área y cada enlace tiene su propio texto. Se retiraron el teléfono de avisos y las promesas de vigilancia que ya no corresponden en la landing y la portada. La vitrina de tres cards va en una sola fila desde 1100 px y en una columna por debajo. Se probó el build en Chrome a 390, 1099, 1100, 1280 y 1440 px, con consola sin errores de CSP. Se comprobó la apertura de las tres pestañas, el menú y la barra «Pedir revisión gratis» en celular, los textos de la portada y la vitrina de automatización. JuanMa tiene que conectar `chequeo.raon.uy`, `analizador.raon.uy` y `vigilancia.raon.uy` antes de aceptar el PR. Probar a mano que carguen los tres destinos y que los contactos de las cards abran con su mensaje precargado.
 - **01/12/2026 (v6.1)** — Se retira la firma personal de JuanMa del cierre compartido en `/`, `/automatizacion` y `/ciberseguridad`. El cierre conserva título, bajada, acción principal, WhatsApp, mail y emblema, sin monograma ni bloque divisorio. También se eliminan el dato, el contrato de dominio, la preparación en Aplicación y los estilos que quedaron sin uso. Se probaron a mano los tres cierres a 1440 y 390 px: no quedan huecos ni líneas sueltas.
 - **01/12/2026 (v6)** — `/automatizacion` pasa a ser una vitrina dirigida por `src/datos/productos.ts`: cobranza y conciliación aparecen con sus demos externas, y agente de WhatsApp, lectura de facturas y automatizaciones a medida quedan como cards simples. Cada producto prepara su propio contacto en Aplicación; el hero, la cabecera, el cierre y la barra del celular usan «Pedir una charla de 15 min». Se eliminan el chat, la línea de tiempo, el panel y sus estilos exclusivos. La web principal pasa de Vercel a Netlify en la política de privacidad y la documentación; las demos siguen como proyectos separados de Vercel. JuanMa tiene que revisar otra vez el texto de `/privacidad` antes de publicar. Probar a mano: demos y mensajes de cada producto; `/automatizacion` a 1440 y 390 px; menú celular y barra fija; consola sin errores de CSP; y que `/` y `/ciberseguridad` no cambien.
 - **20/11/2026 (v5.1)** — WhatsApp cargado: `59891203644` (+598 91 203 644). Los botones de acción pasan de mail a WhatsApp con el mensaje precargado de cada página; el cierre muestra WhatsApp y mail; el JSON-LD suma `telephone`.

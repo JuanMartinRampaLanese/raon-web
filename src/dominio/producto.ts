@@ -1,4 +1,4 @@
-// CAPA DE DOMINIO — reglas y forma de los productos de automatización.
+// CAPA DE DOMINIO — reglas y forma de los productos de RAON.
 // TypeScript puro: no conoce React, Next ni los datos concretos de la web.
 
 import type { Mensaje } from "./contacto.ts";
@@ -6,13 +6,14 @@ import type { NombreIcono, TextoDestacado } from "./contenido.ts";
 
 export type Producto = {
   slug: string;
+  area: string;
   nombre: string;
   icono: NombreIcono;
   resumen: string;
   paraQuien?: string;
   puntos: readonly string[];
   nota?: TextoDestacado;
-  demo?: string;
+  demo?: { url: string; texto: string };
   boton: string;
   mensaje: Mensaje;
 };
@@ -30,6 +31,10 @@ export function esUrlDeDemoValida(url: string): boolean {
   } catch {
     return false;
   }
+}
+
+export function productosDeArea(lista: readonly Producto[], area: string): Producto[] {
+  return lista.filter((producto) => producto.area === area);
 }
 
 /** Separa la vitrina sin alterar el orden definido en la capa de datos. */

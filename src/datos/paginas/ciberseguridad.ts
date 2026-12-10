@@ -6,22 +6,22 @@ import { acciones } from "../acciones.ts";
 export const ciberseguridad: PaginaCiberseguridad = {
   metadatos: {
     ruta: "/ciberseguridad",
-    titulo: "Ciberseguridad para pymes en Uruguay — Revisión gratis | RAON",
+    titulo: "Ciberseguridad para pymes en Uruguay | RAON",
     descripcion:
-      "Revisamos el correo, las contraseñas y las copias de seguridad de tu negocio y te dejamos un informe claro en español. Gratis para los primeros 10 negocios.",
+      "Revisión de seguridad para pymes en Uruguay: correo, contraseñas y copias. Chequeo de dominio y analizador de phishing gratis, y vigilancia diaria de tu dominio.",
   },
-  accion: acciones.revision,
+  accion: acciones.charla,
 
   hero: {
     titulo: "Ciberseguridad para pymes en Uruguay",
     bajada:
       "Revisamos el correo, las contraseñas y las copias de seguridad de tu negocio, y te dejamos un informe claro, en español, con lo urgente primero.",
     puntos: [
-      { destacado: "Revisión gratis", texto: "para los primeros 10 negocios" },
-      { texto: "El informe es tuyo aunque no contrates nada" },
+      { destacado: "Herramientas gratis", texto: "para revisar tu dominio o un mensaje sospechoso" },
+      { texto: "Nunca te pedimos contraseñas por mail ni por WhatsApp" },
       { texto: "Para equipos con Gmail, Google Workspace o Microsoft 365" },
     ],
-    secundario: { texto: "Ver qué revisamos", ancla: "#revision" },
+    secundario: { texto: "Probar las herramientas", ancla: "#herramientas" },
   },
 
   revision: {
@@ -37,22 +37,14 @@ export const ciberseguridad: PaginaCiberseguridad = {
     ],
   },
 
-  vigilancia: {
-    titulo: "Vigilancia mensual",
-    bajada: "Después de la revisión, si querés, lo vigilamos todos los meses y te avisamos por WhatsApp apenas algo cambia.",
-    lista: [
-      "Accesos sospechosos en Google Workspace y Microsoft 365",
-      "Mails sospechosos: los reenviás y te decimos si son phishing",
-      "Control diario de las copias de seguridad",
-      "Tu dominio y las contraseñas filtradas, vigilados",
-      "Cuentas cerradas el mismo día que alguien deja el equipo",
-      "Informe mensual de vulnerabilidades, en español",
-    ],
+  herramientas: {
+    titulo: "Probá nuestras herramientas",
+    bajada: "El chequeo y el analizador son gratis, funcionan con tus datos reales y no te piden registrarte. La vigilancia tiene una demo con datos inventados. Se abren en otra pestaña.",
   },
 
   empezar: {
     titulo: "Cómo trabajamos",
-    bajada: "Arrancamos por la revisión gratis. Después decidís vos.",
+    bajada: "Arrancamos por una charla corta. Después decidís vos.",
     pasos: [
       { titulo: "Charla de 15 minutos", texto: "Me contás qué usan: correo, computadoras y dónde guardan los archivos. Sin compromiso." },
       { titulo: "Revisión", texto: "Revisamos juntos las 6 áreas. Nunca te pedimos contraseñas por mail ni por WhatsApp." },
@@ -70,16 +62,16 @@ export const ciberseguridad: PaginaCiberseguridad = {
   },
 
   preguntas: [
-    { pregunta: "¿La revisión gratis tiene letra chica?", respuesta: "No. Revisamos, te dejo el informe y es tuyo aunque no contrates nada. Si después querés que lo vigilemos todos los meses, lo hablamos." },
-    { pregunta: "¿Por qué es gratis?", respuesta: "Es la mejor forma de que veas cómo trabajamos. Es solo para los primeros 10 negocios." },
+    { pregunta: "¿Cuánto cuesta la revisión?", respuesta: "Lo hablamos en la charla de 15 minutos, según lo que necesite tu negocio." },
     { pregunta: "¿Sirve si somos pocos?", respuesta: "Sí. A las pymes las atacan por el mismo lado que a las grandes, el correo y las contraseñas, y suelen tener menos defensas." },
     { pregunta: "¿Tengo que darles mis contraseñas?", respuesta: "No. La revisión la hacemos con vos y los cambios los hacés vos, o nos das un acceso temporal que cerrás al terminar." },
     { pregunta: "¿Y si aparece algo urgente?", respuesta: "Te avisamos en el momento, sin esperar al informe, y te decimos cómo cerrarlo." },
-    { pregunta: "¿Cuánto cuesta la vigilancia mensual?", respuesta: "Un abono mensual según cuántas personas y cuentas tiene tu negocio. Te paso el precio cerrado después de la revisión." },
+    { pregunta: "¿Cuánto cuesta la vigilancia mensual?", respuesta: "Un abono mensual. Te paso el precio cerrado después de la revisión." },
+    { pregunta: "¿Qué hacen con lo que escribo en las herramientas?", respuesta: "No lo guardamos. El chequeo mira solo información pública de tu dominio, la misma que consulta cualquier servidor de correo. El analizador lee el mensaje en tu navegador: lo único que sale son los nombres de los dominios, para saber hace cuánto existen." },
   ],
 
   cierre: {
     titulo: "Cerrá las puertas antes de que alguien entre.",
-    bajada: "Revisión gratis para los primeros 10 negocios. El informe es tuyo aunque no contrates nada.",
+    bajada: "En 15 minutos vemos qué conviene proteger primero en tu negocio. Sin compromiso.",
   },
 };
