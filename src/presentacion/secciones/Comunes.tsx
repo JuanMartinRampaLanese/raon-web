@@ -30,7 +30,7 @@ export function HeroDeArea({
     : "wrap hero-linea-sola";
 
   return (
-    <section id="inicio" className="pantalla hero-linea">
+    <section id="inicio" className="pantalla pantalla-completa hero-linea">
       <div className="hero-luz" aria-hidden="true" />
       <div className={clase}>
         <div className="columna">

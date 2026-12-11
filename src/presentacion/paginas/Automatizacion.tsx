@@ -8,6 +8,7 @@ import { Cierre } from "@/presentacion/estructura/Cierre";
 import { Pie } from "@/presentacion/estructura/Pie";
 import { EncabezadoDeSeccion, HeroDeArea, Pasos, Preguntas } from "@/presentacion/secciones/Comunes";
 import { VitrinaConDemo } from "@/presentacion/secciones/VitrinaConDemo";
+import { QuienEstaDetras } from "@/presentacion/secciones/QuienEstaDetras";
 
 export function Automatizacion({ contenido }: { contenido: ContenidoAutomatizacion }) {
   const { pagina, productos } = contenido;
@@ -53,6 +54,7 @@ export function Automatizacion({ contenido }: { contenido: ContenidoAutomatizaci
           </div>
         </section>
 
+        <QuienEstaDetras />
         <Preguntas items={pagina.preguntas} />
         <Cierre accion={accion} contenido={pagina.cierre} />
       </main>

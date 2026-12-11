@@ -8,6 +8,7 @@ import { Pie } from "@/presentacion/estructura/Pie";
 import { InformeRevision } from "@/presentacion/ilustraciones/Seguridad";
 import { EncabezadoDeSeccion, HeroDeArea, ListaCheck, ListaDeItems, Pasos, Preguntas } from "@/presentacion/secciones/Comunes";
 import { VitrinaConDemo } from "@/presentacion/secciones/VitrinaConDemo";
+import { QuienEstaDetras } from "@/presentacion/secciones/QuienEstaDetras";
 
 export function Ciberseguridad({ contenido }: { contenido: ContenidoCiberseguridad }) {
   const { pagina, productos } = contenido;
@@ -51,6 +52,7 @@ export function Ciberseguridad({ contenido }: { contenido: ContenidoCibersegurid
           </div>
         </section>
 
+        <QuienEstaDetras />
         <Preguntas items={pagina.preguntas} />
 
         <Cierre accion={accion} contenido={pagina.cierre} />

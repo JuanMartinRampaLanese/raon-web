@@ -27,6 +27,13 @@ export type PaginaPortada = PaginaBase & {
     secundario: BotonSecundario;
     ofertas: readonly TextoDestacado[];
   };
+  chequeo: {
+    titulo: string;
+    etiqueta: string;
+    ejemplo: string;
+    boton: string;
+    nota: string;
+  };
   areas: Encabezado;
   cierre: Cierre;
 };

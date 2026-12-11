@@ -31,6 +31,9 @@ type ProductosListos = {
 
 export type ContenidoAutomatizacion = { pagina: PaginaAutomatizacion; productos: ProductosListos };
 export type ContenidoCiberseguridad = { pagina: PaginaCiberseguridad; productos: ProductosListos };
+export type ContenidoPortada = Omit<PaginaPortada, "chequeo"> & {
+  chequeo: PaginaPortada["chequeo"] & { accion: string };
+};
 
 function productoListo(producto: Producto): ProductoListo {
   const { demo, mensaje, ...contenido } = producto;
@@ -49,7 +52,15 @@ function productosListosDeArea(area: string): ProductosListos {
   };
 }
 
-export const contenidoDePortada = (): PaginaPortada => portada;
+export function contenidoDePortada(): ContenidoPortada {
+  const chequeo = productos.find((producto) => producto.slug === "chequeo");
+  if (!chequeo) throw new Error("Falta la demo del chequeo de dominio.");
+
+  return {
+    ...portada,
+    chequeo: { ...portada.chequeo, accion: new URL("/d", chequeo.demo.url).href },
+  };
+}
 export const contenidoDeAutomatizacion = (): ContenidoAutomatizacion => ({
   pagina: automatizacion,
   productos: productosListosDeArea("automatizacion"),

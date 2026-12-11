@@ -9,6 +9,8 @@ export type Sitio = DatosDeContacto & {
   ciudad: string;
   /** Dirección completa del perfil o vacío. */
   instagram: string;
+  linkedin: string;
+  github: string;
 };
 
 export function esUrlSegura(url: string): boolean {

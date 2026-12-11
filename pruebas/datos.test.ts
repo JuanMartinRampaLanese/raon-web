@@ -27,6 +27,14 @@ test("datos de contacto válidos", () => {
   assert.ok(sitio.instagram === "" || esUrlSegura(sitio.instagram), `Instagram tiene que ser una dirección https: ${sitio.instagram}`);
 });
 
+test("los perfiles de LinkedIn y GitHub usan HTTPS y su propio host", () => {
+  for (const [enlace, host] of [[sitio.linkedin, "linkedin.com"], [sitio.github, "github.com"]] as const) {
+    const url = new URL(enlace);
+    assert.equal(url.protocol, "https:");
+    assert.equal(url.hostname.replace(/^www\./, ""), host);
+  }
+});
+
 test("cada mensaje precargado tiene texto para WhatsApp y asunto para el mail", () => {
   for (const [motivo, m] of Object.entries(mensajes)) {
     assert.ok(m.whatsapp.length > 10, `falta el texto de WhatsApp de "${motivo}"`);

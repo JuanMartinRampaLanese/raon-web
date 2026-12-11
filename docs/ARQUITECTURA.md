@@ -46,11 +46,11 @@ Corre en el CI de GitHub en cada cambio, junto con los tipos, las pruebas, el bu
 
 ## Seguridad
 
-- **CSP con nonce** (`src/seguridad/csp.ts` + `src/proxy.ts`): en cada pedido se crea un número aleatorio de 128 bits y solo corren los scripts y estilos que lo llevan. Un script inyectado no lo tiene, así que no corre. En producción no hay `'unsafe-inline'` ni `'unsafe-eval'`, y no se permite ningún origen externo.
+- **CSP con nonce** (`src/seguridad/csp.ts` + `src/proxy.ts`): en cada pedido se crea un número aleatorio de 128 bits y solo corren los scripts y estilos que lo llevan. Un script inyectado no lo tiene, así que no corre. En producción no hay `'unsafe-inline'` ni `'unsafe-eval'`. El único origen externo permitido es `https://chequeo.raon.uy` en `form-action`.
 - Como el nonce cambia en cada pedido, las páginas se arman en el momento (en Netlify, cada visita ejecuta una función). Es el precio de no permitir código en línea; para una landing es despreciable.
 - **Demás headers** en `next.config.ts`: HSTS, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, sin `X-Powered-By`.
 - **`security.txt`** en `/.well-known/security.txt` (RFC 9116), generado desde los datos de contacto.
-- **Sin cookies, sin analítica, sin formularios, sin terceros.**
+- **Sin cookies, analítica ni recursos de terceros.** El formulario de la portada envía directamente al chequeo de dominio.
 
 ## Cómo sumar un área nueva
 

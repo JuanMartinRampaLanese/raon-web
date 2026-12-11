@@ -3,7 +3,7 @@
 **Tipo:** Software (cobranza automática que RAON instala y opera para pymes), con la marca como protagonista del hero.
 **Qué y a quién:** recordatorios de cobro por WhatsApp y mail, conciliación bancaria y ciberseguridad para estudios contables, administradoras de edificios e inmobiliarias de Uruguay.
 **Acción principal:** «Pedir una charla de 15 min» en toda la web. Misma redacción en menú, hero, cierre y barra del celular.
-**Material real:** el emblema Seraphos (alas de plata, anillo de cobre, fondo negro) usado tal cual, wordmark RAON, contacto@raon.uy, WhatsApp (pendiente), textos de las plantillas del producto. Sin fotos, precios ni testimonios todavía.
+**Material real:** el emblema Seraphos (alas de plata, anillo de cobre, fondo negro) usado tal cual, wordmark RAON, retrato de Juan Martín Rampa, contacto@raon.uy, WhatsApp y textos de las plantillas del producto.
 
 ## Sistema visual
 
@@ -30,10 +30,11 @@ El aviso usa el cobre. Los estados del producto se muestran con fondo tenue y te
 
 ```
 ┌─────────── cabecera: emblema RAON · menú · [Pedir una charla de 15 min] ───────┐
-│                               (emblema grande)                                 │
+│                                  (emblema)                                     │
 │                                R  A  O  N                                      │
 │              Automatización y ciberseguridad para pymes en Uruguay             │
 │                       subtítulo  ·  [Pedir charla]  [Ver las demos]            │
+│                        [ Tu dominio o mail ]  [ Revisar mi dominio ]          │
 │            ✓ Prueba de 24 h sin costo   ✓ Herramientas de seguridad gratis      │
 └────────────────────────────────────────────────────────────────────────────────┘
 ┌─ Productos con demo: cobranza y conciliación, dos cards por fila ──────────────┐
@@ -46,39 +47,46 @@ El aviso usa el cobre. Los estados del producto se muestran con fondo tenue y te
 
 ## Pantallas
 
-Una portada de marca y una landing por área (`src/config/areas.ts`).
+Una portada de marca y una landing por área (`src/datos/areas.ts`). Desde 1024 px solo el hero mide como mínimo una pantalla debajo de la cabecera. «Contenido» en las tablas indica la altura natural de la sección más su padding. A 1440 px, el espacio vacío extra no supera 120 px arriba ni abajo del contenido.
 
 **`/` portada**
 
 | id | Idea | Imagen | Alto | Momento |
 |---|---|---|---|---|
-| inicio | La marca, la prueba de cobranza y las herramientas de seguridad gratis | Emblema grande y wordmark | 1 | Entra una vez y un destello cruza las alas 3 veces |
-| areas | Una tarjeta por área con su dato destacado | Íconos de línea | 1 | — |
-| contacto | Charla de 15 min + canales de contacto | Emblema | 1 | — |
+| inicio | La marca, formulario de chequeo y ofertas | Emblema y wordmark de menor tamaño | 1 | Entra una vez y un destello cruza las alas 3 veces |
+| areas | Una tarjeta por área con su dato destacado | Íconos de línea | Contenido | — |
+| quien | Quién está detrás | Retrato y perfil con enlaces | Contenido | — |
+| contacto | Charla de 15 min + canales de contacto | Emblema | Contenido | — |
 
 **`/automatizacion`**
 
 | id | Idea | Imagen | Alto | Momento |
 |---|---|---|---|---|
 | inicio | La categoría + charla de 15 min | Texto en una columna | 1 | El texto entra al cargar |
-| productos | Productos que se pueden probar | Cards con enlace a cada demo | 1 o más | — |
-| otras | Otras automatizaciones | Cards simples con íconos de línea | 1 | — |
-| trabajamos | 3 pasos para empezar | Pasos numerados | 1 | — |
-| preguntas | Preguntas frecuentes | — | 1 | — |
-| contacto | Frase de marca + charla | Emblema | 1 | — |
+| productos | Productos que se pueden probar | Cards con enlace a cada demo | Contenido | — |
+| otras | Otras automatizaciones | Cards simples con íconos de línea | Contenido | — |
+| trabajamos | 3 pasos para empezar | Pasos numerados | Contenido | — |
+| quien | Quién está detrás | Retrato y perfil con enlaces | Contenido | — |
+| preguntas | Preguntas frecuentes | — | Contenido | — |
+| contacto | Frase de marca + charla | Emblema | Contenido | — |
 
 **`/ciberseguridad`**
 
 | id | Idea | Imagen | Alto | Momento |
 |---|---|---|---|---|
 | inicio | Revisión de seguridad, charla de 15 min y herramientas gratis | Informe de revisión (ejemplo) | 1 | Los hallazgos aparecen en orden al cargar |
-| revision | Las 6 áreas que revisamos | Íconos de línea | 1 | — |
-| herramientas | Chequeo de dominio y correo y analizador de phishing gratis, más una demo de vigilancia | Tres cards compartidas con automatización, sobre fondo noche | 1 o más | — |
-| empezar | Cómo trabajamos desde la charla inicial y cómo cuidamos tu información | Pasos numerados | 1 | — |
-| preguntas | Preguntas frecuentes | — | 1 | — |
-| contacto | Frase de marca y charla de 15 min sin compromiso | Emblema | 1 | — |
+| revision | Las 6 áreas que revisamos | Íconos de línea | Contenido | — |
+| herramientas | Chequeo de dominio y correo y analizador de phishing gratis, más una demo de vigilancia | Tres cards compartidas con automatización, sobre fondo noche | Contenido | — |
+| empezar | Cómo trabajamos desde la charla inicial y cómo cuidamos tu información | Pasos numerados | Contenido | — |
+| quien | Quién está detrás | Retrato y perfil con enlaces | Contenido | — |
+| preguntas | Preguntas frecuentes | — | Contenido | — |
+| contacto | Frase de marca y charla de 15 min sin compromiso | Emblema | Contenido | — |
 
 La vitrina muestra las tres cards en una fila desde 1100 px y en una columna por debajo. Los botones abren cada herramienta en otra pestaña. El informe del hero conserva su animación de entrada.
+
+El chequeo va entre los botones del hero de portada y las ofertas. Usa un panel grafito-2 de 18 px de radio. El campo y el botón secundario van en una fila en compu y se apilan en celular. El panel entra entero a 1440 × 900 px y envía el formulario por GET al chequeo en otra pestaña. La CSP admite `https://chequeo.raon.uy` solo en `form-action`.
+
+El perfil usa un panel con foto redonda de 160 px a la izquierda y texto a la derecha. En celular se apilan. Si dos secciones tienen el mismo fondo, un borde superior las separa.
 
 **A confirmar con JuanMa (compromisos escritos en `/ciberseguridad`):** «Nunca te pedimos contraseñas por mail ni por WhatsApp», «Pedimos solo los accesos que hacen falta, y los cerrás al terminar», «No guardamos contraseñas de tu empresa» y «Te avisamos en el momento si aparece algo urgente».
 

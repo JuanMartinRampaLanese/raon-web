@@ -93,9 +93,12 @@ strong { font-weight: 650; color: var(--plata); }
 .wrap { width: 100%; max-width: calc(var(--ancho) + 2 * var(--margen)); margin: 0 auto; padding-inline: var(--margen); }
 .pantalla { position: relative; overflow: clip; padding-block: clamp(72px, 9vw, 112px); }
 @media (min-width: 1024px) and (min-height: 700px) {
-  /* Una sección por pantalla: debajo de la cabecera no se asoma la siguiente. */
-  .pantalla { min-height: calc(100svh - var(--alto-cabecera)); display: flex; align-items: center; padding-block: 64px; }
-  .pantalla > .wrap { flex: 1; }
+  .pantalla { padding-block: 64px; }
+  .pantalla-completa.hero { padding-block: 44px; }
+}
+@media (min-width: 1024px) {
+  .pantalla-completa { min-height: calc(100svh - var(--alto-cabecera)); display: flex; align-items: center; }
+  .pantalla-completa > .wrap { flex: 1; }
 }
 .columna { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 .dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
@@ -105,6 +108,7 @@ strong { font-weight: 650; color: var(--plata); }
   .dos-columnas, .dos-columnas-producto, .dos-columnas-preguntas { grid-template-columns: 1fr; }
 }
 .fondo-grafito { background: var(--grafito); border-block: 1px solid var(--borde); }
+.pantalla:not(.fondo-grafito) + .pantalla:not(.fondo-grafito) { border-top: 1px solid var(--borde); }
 .alinear-inicio { align-self: flex-start; }
 .encabezado { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
 
@@ -123,7 +127,7 @@ strong { font-weight: 650; color: var(--plata); }
 
 /* La marca: RAON en plata, con el mismo espaciado del logo */
 .marca {
-  font-size: clamp(64px, 11vw, 148px); line-height: 1; font-weight: 600; font-stretch: 115%;
+  font-size: clamp(52px, 6.1vw, 88px); line-height: 1; font-weight: 600; font-stretch: 115%;
   letter-spacing: 0.3em; padding-left: 0.3em;
   background: linear-gradient(180deg, #ffffff 0%, #e3e8ee 38%, #9aa5b4 72%, #5f6a7a 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -231,8 +235,8 @@ strong { font-weight: 650; color: var(--plata); }
     radial-gradient(520px 380px at 50% 30%, rgb(201 150 91 / 0.10), transparent 70%),
     radial-gradient(900px 600px at 50% 36%, rgb(163 174 189 / 0.08), transparent 70%);
 }
-.hero-centro { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
-.hero-emblema { width: clamp(180px, 22vw, 280px) !important; height: auto !important; aspect-ratio: 1; margin-bottom: -18px; }
+.hero-centro { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.hero-emblema { width: clamp(104px, 9vw, 132px); height: auto; aspect-ratio: 1; margin-bottom: -10px; }
 .hero-centro .bajada { margin-inline: auto; }
 .datos-hero { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-size: 15px; color: var(--acero); }
 .datos-hero li { display: flex; gap: 8px; align-items: center; }
@@ -358,6 +362,34 @@ strong { font-weight: 650; color: var(--plata); }
   .panel { padding: 16px; }
   .panel-kpis { grid-template-columns: 1fr 1fr; }
   .panel-kpis > div:last-child { display: none; }
+}
+
+/* ===== Chequeo en la portada ===== */
+.chequeo-panel { width: min(100%, 650px); gap: 10px; text-align: left; }
+.chequeo-panel h2 { font-size: 19px; line-height: 1.3; font-weight: 700; }
+.chequeo-panel form { display: grid; gap: 6px; }
+.chequeo-panel label { font-size: 15px; color: var(--acero-claro); }
+.chequeo-controles { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.chequeo-controles input {
+  min-width: 0; min-height: 44px; padding: 8px 12px;
+  font: inherit; color: var(--plata); background: var(--noche);
+  border: 1px solid var(--borde-fuerte); border-radius: var(--radio-m);
+}
+.chequeo-controles input::placeholder { color: var(--acero); }
+.chequeo-panel > p { color: var(--acero); font-size: 14px; line-height: 1.45; }
+
+/* ===== Quién está detrás ===== */
+.quien-panel {
+  display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: start;
+  gap: clamp(24px, 4vw, 56px); padding: clamp(24px, 4vw, 48px);
+}
+.quien-foto { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
+.quien-texto { display: grid; gap: 14px; }
+.quien-texto h3 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; font-weight: 750; }
+.quien-rol { margin-top: 4px; color: var(--acero); }
+.quien-enlaces { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 620px) {
+  .chequeo-controles, .quien-panel { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ===== Cómo empezamos ===== */

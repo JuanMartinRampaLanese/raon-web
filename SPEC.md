@@ -31,6 +31,8 @@ export const sitio: Sitio = {
   whatsapp: "59891203644", // solo dígitos, con código de país y sin el 0 inicial
   ciudad: "Montevideo, Uruguay",
   instagram: "",           // ej. "https://instagram.com/raon.uy"
+  linkedin: "https://www.linkedin.com/in/juanmartinrampa",
+  github: "https://github.com/JuanMartinRampaLanese",
 };
 ```
 
@@ -46,8 +48,9 @@ La web es una portada de marca más **una landing por área**. Las áreas viven 
 ### `/` — Portada (la marca)
 | Ancla | Contenido |
 |---|---|
-| `#inicio` | Emblema grande, wordmark RAON, H1 «Automatización y ciberseguridad para pymes en Uruguay», subtítulo, botones «Pedir una charla de 15 min» y «Ver servicios», prueba de 24 h de cobranza y herramientas de seguridad gratis |
+| `#inicio` | Emblema, wordmark RAON, H1 «Automatización y ciberseguridad para pymes en Uruguay», subtítulo, botones «Pedir una charla de 15 min» y «Ver servicios», formulario de chequeo de dominio y ofertas de cobranza y herramientas de seguridad |
 | `#areas` | «Servicios de RAON»: una tarjeta por área con resumen, 4 puntos, un dato destacado y el botón a su página |
+| `#quien` | «Quién está detrás»: foto, perfil de Juan Martín Rampa y enlaces a LinkedIn y GitHub |
 | `#contacto` | «Menos tareas repetidas, menos puertas abiertas.», charla de 15 min y canales de mail/WhatsApp |
 
 ### `/automatizacion`
@@ -57,6 +60,7 @@ La web es una portada de marca más **una landing por área**. Las áreas viven 
 | `#productos` | Cards de cobranza automática y conciliación bancaria, con sus puntos, contacto y enlace externo a cada demo |
 | `#otras` | Cards simples de agente de WhatsApp, lectura de facturas y automatizaciones a medida |
 | `#trabajamos` | 3 pasos: charla de 15 minutos, prueba con datos del negocio y activación |
+| `#quien` | «Quién está detrás»: el mismo perfil de la portada |
 | `#preguntas` | 4 preguntas frecuentes sobre demos, sistemas, datos de clientes y precio |
 | `#contacto` | «Que las tareas repetidas se hagan solas.», charla y precio de lanzamiento |
 
@@ -67,11 +71,12 @@ La web es una portada de marca más **una landing por área**. Las áreas viven 
 | `#revision` | «Qué revisamos»: las 6 áreas (dos pasos, contraseñas filtradas, copias, SPF/DKIM/DMARC, equipos, ex empleados) |
 | `#herramientas` | «Probá nuestras herramientas»: chequeo de dominio y correo y analizador de phishing gratis, más una demo de vigilancia mensual |
 | `#empezar` | «Cómo trabajamos»: 3 pasos desde la charla inicial y cómo cuidamos tu información (Ley 18.331) |
+| `#quien` | «Quién está detrás»: el mismo perfil de la portada |
 | `#preguntas` | 6 preguntas frecuentes, empezando por «¿Cuánto cuesta la revisión?» |
 | `#contacto` | «Cerrá las puertas antes de que alguien entre.», charla de 15 min sin compromiso |
 
 ### `/privacidad`
-Política de privacidad (Ley 18.331): responsable, qué pasa al visitar la web (sin formularios, cookies, analítica ni terceros; Netlify registra datos técnicos), qué pasa al escribir por WhatsApp o mail, derechos y cómo ejercerlos, reclamo ante la URCDP. Enlazada en el pie e incluida en el sitemap. Textos en `src/datos/paginas/privacidad.ts`: **JuanMa los revisa antes de publicar.**
+Política de privacidad (Ley 18.331): responsable, visita a la web, envío directo del formulario a chequeo.raon.uy, datos técnicos de Netlify, contacto por WhatsApp o mail, derechos y cómo ejercerlos, reclamo ante la URCDP. Enlazada en el pie e incluida en el sitemap. Textos en `src/datos/paginas/privacidad.ts`. **JuanMa los revisa antes de publicar.**
 
 ### Cómo sumar un área nueva
 Paso a paso, capa por capa, en **`docs/ARQUITECTURA.md`** («Cómo sumar un área nueva»). La portada, el menú, el pie y el sitemap la muestran solos.
@@ -79,7 +84,7 @@ Paso a paso, capa por capa, en **`docs/ARQUITECTURA.md`** («Cómo sumar un áre
 ### Cómo sumar un producto
 Agregá una entrada en **`src/datos/productos.ts`** con su `area`. Si tiene `demo`, sale en la vitrina de su área. En automatización, los productos sin demo aparecen en «Otras automatizaciones». En ciberseguridad, todos llevan `demo`. El detalle está en `docs/ARQUITECTURA.md` («Cómo sumar un producto»).
 
-A 1024 px o más de ancho, cada sección mide una pantalla debajo de la cabecera; las secciones con cards pueden crecer si se agregan productos. No inventar cifras, clientes ni testimonios: los montos, nombres y hallazgos de las interfaces son ejemplos y llevan la etiqueta «Ejemplo».
+A 1024 px o más de ancho, solo el hero ocupa como mínimo una pantalla debajo de la cabecera. Las demás secciones toman la altura de su contenido más el padding. A 1440 px, el espacio vacío encima o debajo del contenido no supera los 120 px por lado, aparte del padding. No inventar cifras, clientes ni testimonios. Los montos, nombres y hallazgos de las interfaces son ejemplos y llevan la etiqueta «Ejemplo».
 
 ## 4. Diseño
 
@@ -106,7 +111,8 @@ El plan completo está en `docs/PLAN-DISENO.md`.
 
 - `script-src 'self' 'nonce-…' 'strict-dynamic'` y `style-src 'self' 'nonce-…'`: solo corre lo que lleva el nonce del pedido. **En producción no hay `'unsafe-inline'` ni `'unsafe-eval'`.**
 - `default-src 'self'`, `img-src 'self'`, `font-src 'self'`, `connect-src 'self'`: sin orígenes externos.
-- `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`, `frame-ancestors 'none'`, `upgrade-insecure-requests`.
+- `object-src 'none'`, `base-uri 'none'`, `form-action https://chequeo.raon.uy`, `frame-ancestors 'none'`, `upgrade-insecure-requests`.
+- `form-action` permite exclusivamente el envío del formulario de portada al chequeo de dominio. La acción GET se deriva de la demo del chequeo y se abre en otra pestaña.
 - Consecuencia: las páginas se arman en cada pedido (dinámicas). Sin estilos en línea: los tamaños y el orden de las animaciones van por clase.
 
 Demás headers en `next.config.ts` para todas las rutas:
@@ -159,7 +165,7 @@ Los headers protegen la página; esta fase protege todo lo que la rodea (depende
 - [x] `.github/dependabot.yml`: ecosistemas `npm` y `github-actions`, revisión semanal, actualizaciones menores y de parche agrupadas en un solo PR.
 - [x] `.github/workflows/ci.yml`: en cada push y PR a `main` corre `npm ci`, `npm run verificar` (tipos, capas, pruebas y build) y `npm run auditoria` (`npm audit --omit=dev --audit-level=high`). Node 22 LTS, `permissions: contents: read`, acciones oficiales de GitHub en su última versión mayor.
 - [x] `security.txt` (RFC 9116) en `/.well-known/security.txt`, generado por un route handler estático que toma el mail de `src/datos/sitio.ts` (nunca escrito a mano). Campos: `Contact`, `Expires` (fecha del build + 1 año), `Preferred-Languages: es, en` y `Canonical`. Si Next no toma la carpeta `.well-known`, servirlo en `/security.txt` y sumar un rewrite en `next.config.ts`.
-- [x] Página `/privacidad` (se adelanta de la Fase 3), con la misma estructura que las demás (`Cabecera` y `Pie`) y metadatos con `metadatosDePagina`. Contenido: la web no tiene formularios, cookies ni analítica; Netlify, el hosting, registra datos técnicos de cada visita, como la IP; qué se hace con lo que llega por WhatsApp o mail; responsable (RAON, Montevideo); derechos de acceso, rectificación, actualización, inclusión y supresión (Ley 18.331) y cómo pedirlos al mail de `src/datos/sitio.ts`; fecha de la última actualización. Link en el `Pie` e incluida en el sitemap. Anotar en el registro que JuanMa tiene que revisar los textos antes de publicar.
+- [x] Página `/privacidad` (se adelanta de la Fase 3), con la misma estructura que las demás (`Cabecera` y `Pie`) y metadatos con `metadatosDePagina`. Contenido: la web no usa cookies ni analítica. El único formulario envía al chequeo de dominio. Netlify registra datos técnicos de cada visita, como la IP. Se explica qué se hace con lo que llega por WhatsApp o mail, quién es el responsable (RAON, Montevideo), cuáles son los derechos (Ley 18.331) y cómo ejercerlos por mail. Incluye la fecha de actualización. Link en el `Pie` e incluida en el sitemap.
 - [x] Probar con `npm run build && npm start` que la consola del navegador no muestre bloqueos de CSP en ninguna página. Si Next necesita algo que la CSP bloquea, no aflojar la CSP: anotarlo en el registro y avisar a JuanMa.
 - [x] CSP sin `'unsafe-inline'`: nonce por pedido (`src/proxy.ts` + `src/seguridad/csp.ts`).
 - [x] Arquitectura en capas con verificación automática (`npm run capas`) y pruebas (`npm run pruebas`).
@@ -186,12 +192,14 @@ Los headers protegen la página; esta fase protege todo lo que la rodea (depende
 - [ ] Video demo de 2 min de cobranza embebido (autoalojado, sin YouTube, para no romper la CSP)
 - [x] Link a las demos online de cobranza y conciliación
 - [x] Links a las herramientas de ciberseguridad (chequeo, analizador y demo de vigilancia).
+- [x] Perfil de Juan Martín Rampa en las tres páginas y formulario de chequeo en la portada.
 - [ ] Testimonios reales (solo con permiso por escrito)
 
 ---
 
 ## Registro de avances
 
+- **10/12/2026** — Se agregó «Quién está detrás» a las tres páginas con la foto original y los enlaces a LinkedIn y GitHub. El chequeo se envía desde el hero a la demo por GET. Se ajustó el tamaño del emblema y del wordmark para que entre el panel, y solo los heroes conservan la altura de pantalla completa. Se habilitó únicamente el origen del chequeo en `form-action`. En el build local se verificaron el perfil, el espaciado y la consola de Chrome a 1440 × 900 y 390 px. El envío de `raon.uy` abrió `chequeo.raon.uy/d/raon.uy` en otra pestaña. JuanMa tiene que revisar el texto de privacidad sobre el formulario antes de publicar. En la vista previa, probar a mano los enlaces del perfil y repetir el envío desde la portada.
 - **10/12/2026** — Se quitó `browsing-topics=()` de `Permissions-Policy`. Se comprobó con el build de producción que el aviso desapareció de la consola de Chrome en `/`, `/automatizacion` y `/ciberseguridad`.
 - **10/12/2026** — Se retiró la oferta pública de revisión sin costo. La revisión sigue como servicio y «Pedir una charla de 15 min» es la acción principal en toda la web. El chequeo y el analizador siguen siendo gratis y se mantiene la prueba de cobranza de 24 horas. Se actualizaron los metadatos, la portada, la landing y el contacto del chequeo. Se agregó una prueba que busca las frases de la oferta anterior en los datos públicos. Se verificaron los textos en `/`, `/automatizacion` y `/ciberseguridad` a 390 y 1440 px, junto con el menú y la barra móvil de ciberseguridad. La consola quedó libre de errores de CSP. Chrome avisó que no reconoce `browsing-topics` en el encabezado `Permissions-Policy` existente.
 - **05/12/2026** — `/ciberseguridad` comparte la vitrina de `/automatizacion` y muestra el chequeo, el analizador y la demo de vigilancia. Los productos se agrupan por área y cada enlace tiene su propio texto. Se retiraron el teléfono de avisos y las promesas de vigilancia que ya no corresponden en la landing y la portada. La vitrina de tres cards va en una sola fila desde 1100 px y en una columna por debajo. Se probó el build en Chrome a 390, 1099, 1100, 1280 y 1440 px, con consola sin errores de CSP. Se comprobó la apertura de las tres pestañas, el menú y la barra «Pedir revisión gratis» en celular, los textos de la portada y la vitrina de automatización. JuanMa tiene que conectar `chequeo.raon.uy`, `analizador.raon.uy` y `vigilancia.raon.uy` antes de aceptar el PR. Probar a mano que carguen los tres destinos y que los contactos de las cards abran con su mensaje precargado.
