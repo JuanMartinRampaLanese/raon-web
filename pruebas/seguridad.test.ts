@@ -2,6 +2,8 @@
 
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { contenidoDePortada } from "../src/aplicacion/paginas.ts";
+import { productos } from "../src/datos/productos.ts";
 import { crearNonce, politicaDeContenido } from "../src/seguridad/csp.ts";
 
 test("cada nonce es distinto y tiene 128 bits", () => {
@@ -29,13 +31,23 @@ test("la política cierra lo que no usamos", () => {
     "default-src 'self'",
     "object-src 'none'",
     "base-uri 'none'",
-    "form-action 'none'",
     "frame-ancestors 'none'",
     "upgrade-insecure-requests",
   ]) {
     assert.ok(csp.includes(directiva), `falta ${directiva}`);
   }
-  assert.ok(!/https?:\/\//.test(csp), "no debe haber orígenes externos");
+  const resto = csp.split(";").filter((directiva) => !directiva.trim().startsWith("form-action "));
+  assert.doesNotMatch(resto.join(";"), /https?:\/\//, "solo form-action admite un origen externo");
+});
+
+test("la CSP de producción permite el formulario solo en el origen de la demo del chequeo", () => {
+  const directivas = politicaDeContenido(crearNonce(), false).split(";").map((directiva) => directiva.trim());
+  const accion = new URL(contenidoDePortada().chequeo.accion);
+  const demo = productos.find((producto) => producto.slug === "chequeo")?.demo.url;
+  assert.ok(demo);
+  assert.equal(accion.href, new URL("/d", demo).href);
+  assert.equal(accion.origin, "https://chequeo.raon.uy");
+  assert.deepEqual(directivas.filter((directiva) => directiva.startsWith("form-action ")), [`form-action ${accion.origin}`]);
 });
 
 test("un nonce manipulado no se acepta", () => {

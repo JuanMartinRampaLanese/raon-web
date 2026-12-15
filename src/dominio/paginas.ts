@@ -27,6 +27,13 @@ export type PaginaPortada = PaginaBase & {
     secundario: BotonSecundario;
     ofertas: readonly TextoDestacado[];
   };
+  chequeo: {
+    titulo: string;
+    etiqueta: string;
+    ejemplo: string;
+    boton: string;
+    nota: string;
+  };
   areas: Encabezado;
   cierre: Cierre;
 };
@@ -43,7 +50,7 @@ export type PaginaAutomatizacion = PaginaBase & {
 export type PaginaCiberseguridad = PaginaBase & {
   hero: HeroDeArea;
   revision: Encabezado & { items: readonly ItemConIcono[] };
-  vigilancia: Encabezado & { lista: readonly string[] };
+  herramientas: Encabezado;
   empezar: Encabezado & { pasos: readonly Paso[]; cuidado: { titulo: string; lista: readonly string[] } };
   preguntas: readonly Pregunta[];
   cierre: Cierre;

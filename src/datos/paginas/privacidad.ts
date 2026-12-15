@@ -16,7 +16,7 @@ export const privacidad: PaginaPrivacidad = {
   },
   accion: acciones.charla,
   titulo: "Política de privacidad",
-  actualizada: "1 de diciembre de 2026",
+  actualizada: "10 de diciembre de 2026",
   introduccion:
     "Esta página explica qué datos recibe RAON cuando visitás raon.uy o nos escribís, para qué los usamos y cómo podés pedir verlos, corregirlos o borrarlos. La escribimos teniendo en cuenta la Ley 18.331 de protección de datos personales de Uruguay.",
   apartados: [
@@ -31,7 +31,8 @@ export const privacidad: PaginaPrivacidad = {
       id: "visita",
       titulo: "Cuando visitás la web",
       parrafos: [
-        "La web no tiene formularios, no usa cookies y no tiene herramientas de analítica ni publicidad. No carga nada de otras empresas: las fuentes, las imágenes y el código salen de nuestro propio dominio.",
+        "La web tiene un solo formulario, el del chequeo de dominio: lo que escribís va directo a chequeo.raon.uy, que lo revisa en el momento y no lo guarda.",
+        "La web no usa cookies y no tiene herramientas de analítica ni publicidad. No carga nada de otras empresas: las fuentes, las imágenes y el código salen de nuestro propio dominio.",
         "Netlify, la empresa que aloja la web, registra datos técnicos de cada visita, como la dirección IP, el navegador y la fecha, para que la web funcione y esté protegida. Sus servidores pueden estar fuera de Uruguay.",
       ],
     },

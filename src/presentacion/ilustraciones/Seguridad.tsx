@@ -1,8 +1,7 @@
 // CAPA DE PRESENTACIÓN — ilustraciones del servicio de ciberseguridad, dibujadas en HTML.
-// Son dibujos, como una imagen: sus hallazgos y avisos de ejemplo viven acá y llevan la etiqueta «Ejemplo».
+// Los hallazgos ficticios del informe llevan la etiqueta «Ejemplo».
 
 import type { NombreIcono, Tono } from "@/dominio/contenido";
-import { Emblema } from "@/presentacion/componentes/Emblema";
 import { IconoPorNombre } from "@/presentacion/componentes/Iconos";
 import { orden } from "@/presentacion/secciones/Comunes";
 
@@ -46,37 +45,6 @@ export function InformeRevision() {
           </li>
         ))}
       </ul>
-    </figure>
-  );
-}
-
-export function AlertasSeguridad() {
-  return (
-    <figure className="telefono" aria-label="Ejemplo de los avisos de seguridad que llegan por WhatsApp">
-      <div className="telefono-cabecera">
-        <span className="avatar avatar-marca" aria-hidden="true"><Emblema tam={30} /></span>
-        <div className="telefono-contacto">
-          <p className="telefono-nombre">RAON Seguridad</p>
-          <p className="telefono-sub">Vigilancia mensual</p>
-        </div>
-        <span className="etiqueta-ejemplo">Ejemplo</span>
-      </div>
-
-      <div className="chat">
-        <p className={`chat-fecha entra ${orden(0)}`}>Martes 24/11</p>
-        <div className={`burbuja entra ${orden(1)}`}>
-          <p><strong>Inicio de sesión desde otro país</strong> en administracion@ a las 03:12. Si no fuiste vos, respondé NO y te ayudo a cerrarlo.</p>
-          <span className="hora">03:14</span>
-        </div>
-        <div className={`burbuja entra ${orden(2)}`}>
-          <p><strong>La copia de seguridad de anoche no terminó.</strong> Te paso los pasos para relanzarla.</p>
-          <span className="hora">08:30</span>
-        </div>
-        <div className={`burbuja entra ${orden(3)}`}>
-          <p><strong>Revisé el mail que me reenviaste:</strong> el «aviso del banco» es phishing. No toques el enlace y borralo.</p>
-          <span className="hora">10:05</span>
-        </div>
-      </div>
     </figure>
   );
 }

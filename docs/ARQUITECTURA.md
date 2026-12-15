@@ -46,11 +46,11 @@ Corre en el CI de GitHub en cada cambio, junto con los tipos, las pruebas, el bu
 
 ## Seguridad
 
-- **CSP con nonce** (`src/seguridad/csp.ts` + `src/proxy.ts`): en cada pedido se crea un número aleatorio de 128 bits y solo corren los scripts y estilos que lo llevan. Un script inyectado no lo tiene, así que no corre. En producción no hay `'unsafe-inline'` ni `'unsafe-eval'`, y no se permite ningún origen externo.
+- **CSP con nonce** (`src/seguridad/csp.ts` + `src/proxy.ts`): en cada pedido se crea un número aleatorio de 128 bits y solo corren los scripts y estilos que lo llevan. Un script inyectado no lo tiene, así que no corre. En producción no hay `'unsafe-inline'` ni `'unsafe-eval'`. El único origen externo permitido es `https://chequeo.raon.uy` en `form-action`.
 - Como el nonce cambia en cada pedido, las páginas se arman en el momento (en Netlify, cada visita ejecuta una función). Es el precio de no permitir código en línea; para una landing es despreciable.
 - **Demás headers** en `next.config.ts`: HSTS, `nosniff`, `X-Frame-Options: DENY`, `Referrer-Policy`, `Permissions-Policy`, `Cross-Origin-Opener-Policy`, sin `X-Powered-By`.
 - **`security.txt`** en `/.well-known/security.txt` (RFC 9116), generado desde los datos de contacto.
-- **Sin cookies, sin analítica, sin formularios, sin terceros.**
+- **Sin cookies, analítica ni recursos de terceros.** El formulario de la portada envía directamente al chequeo de dominio.
 
 ## Cómo sumar un área nueva
 
@@ -68,10 +68,10 @@ Ejemplo: «Marketing» en `raon.uy/marketing`.
 
 ## Cómo sumar un producto
 
-Agregá una sola entrada en `src/datos/productos.ts`. Si lleva una URL `demo` válida, aparece arriba en la vitrina de `/automatizacion`; si no lleva `demo`, aparece en «Otras automatizaciones». La capa de aplicación prepara automáticamente el enlace de la demo y el contacto con el mensaje propio del producto.
+Agregá una sola entrada en `src/datos/productos.ts` con su `area`, el slug definido en `src/datos/areas.ts`. Si lleva `demo` con una URL válida y el texto del botón, aparece en la vitrina de su área. En automatización, los productos sin demo aparecen en «Otras automatizaciones». En ciberseguridad, todos llevan `demo` porque la página no tiene una sección para productos sin demo. La capa de aplicación prepara automáticamente el enlace externo y el contacto con el mensaje propio del producto.
 
 ## Decisiones
 
-- **Ilustraciones con datos propios.** El chat, el panel de deudas, el informe y los avisos de ejemplo (`presentacion/ilustraciones/`) son dibujos, como una imagen: sus nombres y montos de ejemplo viven con el dibujo y llevan la etiqueta «Ejemplo».
+- **Ilustraciones con datos propios.** El informe de revisión (`presentacion/ilustraciones/`) es un dibujo: sus hallazgos de ejemplo viven con el dibujo y llevan la etiqueta «Ejemplo».
 - **Sin dependencias para verificar capas.** El script es Node puro para que se pueda leer entero y no sume paquetes de terceros.
 - **Barras del panel en SVG.** El ancho va como atributo del SVG y no como estilo en línea, para cumplir la CSP.

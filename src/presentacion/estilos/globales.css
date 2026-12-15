@@ -93,9 +93,12 @@ strong { font-weight: 650; color: var(--plata); }
 .wrap { width: 100%; max-width: calc(var(--ancho) + 2 * var(--margen)); margin: 0 auto; padding-inline: var(--margen); }
 .pantalla { position: relative; overflow: clip; padding-block: clamp(72px, 9vw, 112px); }
 @media (min-width: 1024px) and (min-height: 700px) {
-  /* Una sección por pantalla: debajo de la cabecera no se asoma la siguiente. */
-  .pantalla { min-height: calc(100svh - var(--alto-cabecera)); display: flex; align-items: center; padding-block: 64px; }
-  .pantalla > .wrap { flex: 1; }
+  .pantalla { padding-block: 64px; }
+  .pantalla-completa.hero { padding-block: 44px; }
+}
+@media (min-width: 1024px) {
+  .pantalla-completa { min-height: calc(100svh - var(--alto-cabecera)); display: flex; align-items: center; }
+  .pantalla-completa > .wrap { flex: 1; }
 }
 .columna { display: flex; flex-direction: column; gap: 28px; min-width: 0; }
 .dos-columnas { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 88px); align-items: center; }
@@ -105,6 +108,7 @@ strong { font-weight: 650; color: var(--plata); }
   .dos-columnas, .dos-columnas-producto, .dos-columnas-preguntas { grid-template-columns: 1fr; }
 }
 .fondo-grafito { background: var(--grafito); border-block: 1px solid var(--borde); }
+.pantalla:not(.fondo-grafito) + .pantalla:not(.fondo-grafito) { border-top: 1px solid var(--borde); }
 .alinear-inicio { align-self: flex-start; }
 .encabezado { display: flex; flex-direction: column; gap: 16px; max-width: 760px; }
 
@@ -123,7 +127,7 @@ strong { font-weight: 650; color: var(--plata); }
 
 /* La marca: RAON en plata, con el mismo espaciado del logo */
 .marca {
-  font-size: clamp(64px, 11vw, 148px); line-height: 1; font-weight: 600; font-stretch: 115%;
+  font-size: clamp(52px, 6.1vw, 88px); line-height: 1; font-weight: 600; font-stretch: 115%;
   letter-spacing: 0.3em; padding-left: 0.3em;
   background: linear-gradient(180deg, #ffffff 0%, #e3e8ee 38%, #9aa5b4 72%, #5f6a7a 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
@@ -231,8 +235,8 @@ strong { font-weight: 650; color: var(--plata); }
     radial-gradient(520px 380px at 50% 30%, rgb(201 150 91 / 0.10), transparent 70%),
     radial-gradient(900px 600px at 50% 36%, rgb(163 174 189 / 0.08), transparent 70%);
 }
-.hero-centro { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; }
-.hero-emblema { width: clamp(180px, 22vw, 280px) !important; height: auto !important; aspect-ratio: 1; margin-bottom: -18px; }
+.hero-centro { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 16px; }
+.hero-emblema { width: clamp(104px, 9vw, 132px); height: auto; aspect-ratio: 1; margin-bottom: -10px; }
 .hero-centro .bajada { margin-inline: auto; }
 .datos-hero { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px 28px; font-size: 15px; color: var(--acero); }
 .datos-hero li { display: flex; gap: 8px; align-items: center; }
@@ -246,7 +250,7 @@ strong { font-weight: 650; color: var(--plata); }
 .titulo-linea { font-size: clamp(36px, 4.6vw, 62px); line-height: 1.04; font-stretch: var(--ancho-titulo); font-weight: 750; letter-spacing: -0.02em; color: var(--plata); }
 .hero-linea .lista-check li > span { color: var(--acero-claro); }
 
-/* ===== Automatización: vitrina de productos ===== */
+/* ===== Vitrinas de productos ===== */
 .productos-demo { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: stretch; }
 .producto-card {
   min-width: 0; height: 100%; padding: clamp(24px, 2.8vw, 34px);
@@ -280,7 +284,13 @@ strong { font-weight: 650; color: var(--plata); }
 .productos-simples h3 { font-size: 21px; font-weight: 650; line-height: 1.25; font-stretch: 106%; }
 .productos-simples p { color: var(--acero); font-size: 16px; }
 .productos-simples .enlace-producto { grid-column: 2; justify-self: start; }
-@media (min-width: 1024px) { .productos-demo { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) {
+  .productos-demo:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  .productos-demo:has(> :nth-child(3)) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .productos-demo:has(> :nth-child(3)) .producto-acciones { flex-direction: column; align-items: flex-start; }
+}
 @media (max-width: 900px) { .productos-simples { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 620px) {
   .productos-simples { grid-template-columns: 1fr; }
@@ -321,43 +331,11 @@ strong { font-weight: 650; color: var(--plata); }
   .informe-lista li { grid-template-columns: minmax(0, 1fr) auto; }
   .informe-lista .funcion-icono { display: none; }
 }
-.avatar.avatar-marca { background: var(--noche); border: 1px solid var(--borde-fuerte); overflow: hidden; }
-
-/* ===== Teléfono (chat del deudor) ===== */
-.telefono {
-  position: relative; width: min(100%, 380px);
-  background: #0a0f17; border: 8px solid #1d2532; border-radius: 40px;
-  box-shadow: 0 40px 90px -40px rgb(0 0 0 / 0.9), 0 0 0 1px var(--borde-fuerte);
-}
-.telefono-cabecera {
-  display: flex; align-items: center; gap: 10px; padding: 18px 16px 12px;
-  background: var(--grafito-2); border-radius: 32px 32px 0 0; border-bottom: 1px solid var(--borde);
-}
-.avatar {
-  width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-  background: var(--cobre); color: var(--noche); font-size: 13px; font-weight: 700;
-}
-.telefono-contacto { flex: 1; min-width: 0; }
-.telefono-nombre { font-weight: 650; font-size: 15px; line-height: 1.2; }
-.telefono-sub { font-size: 12px; color: var(--acero-tenue); }
 .etiqueta-ejemplo {
   font-size: 12px; font-weight: 600; color: var(--acero);
   padding: 3px 10px; border-radius: 999px; border: 1px solid var(--borde-fuerte);
 }
-.chat { display: flex; flex-direction: column; gap: 10px; padding: 14px 14px 64px; border-radius: 0 0 32px 32px; }
-.chat-fecha {
-  align-self: center; font-size: 12px; font-weight: 600; color: var(--acero);
-  background: var(--grafito-2); padding: 3px 12px; border-radius: 999px;
-}
-.burbuja {
-  position: relative; max-width: 88%; align-self: flex-start;
-  background: var(--grafito-2); border: 1px solid var(--borde); border-radius: 4px 16px 16px 16px; padding: 10px 12px 20px;
-  font-size: 14px; line-height: 1.45; color: var(--plata);
-  display: flex; flex-direction: column; gap: 6px;
-}
-.hora { position: absolute; right: 10px; bottom: 4px; font-size: 11px; color: var(--acero-tenue); }
 @media (max-width: 520px) {
-  .chat { padding-bottom: 16px; }
   .hero-producto { padding-bottom: 0; }
 }
 .fondo-sol { background: var(--aviso); fill: var(--aviso); }
@@ -384,6 +362,34 @@ strong { font-weight: 650; color: var(--plata); }
   .panel { padding: 16px; }
   .panel-kpis { grid-template-columns: 1fr 1fr; }
   .panel-kpis > div:last-child { display: none; }
+}
+
+/* ===== Chequeo en la portada ===== */
+.chequeo-panel { width: min(100%, 650px); gap: 10px; text-align: left; }
+.chequeo-panel h2 { font-size: 19px; line-height: 1.3; font-weight: 700; }
+.chequeo-panel form { display: grid; gap: 6px; }
+.chequeo-panel label { font-size: 15px; color: var(--acero-claro); }
+.chequeo-controles { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 10px; }
+.chequeo-controles input {
+  min-width: 0; min-height: 44px; padding: 8px 12px;
+  font: inherit; color: var(--plata); background: var(--noche);
+  border: 1px solid var(--borde-fuerte); border-radius: var(--radio-m);
+}
+.chequeo-controles input::placeholder { color: var(--acero); }
+.chequeo-panel > p { color: var(--acero); font-size: 14px; line-height: 1.45; }
+
+/* ===== Quién está detrás ===== */
+.quien-panel {
+  display: grid; grid-template-columns: 160px minmax(0, 1fr); align-items: start;
+  gap: clamp(24px, 4vw, 56px); padding: clamp(24px, 4vw, 48px);
+}
+.quien-foto { width: 160px; height: 160px; border-radius: 50%; object-fit: cover; }
+.quien-texto { display: grid; gap: 14px; }
+.quien-texto h3 { font-size: clamp(22px, 2.2vw, 30px); line-height: 1.2; font-weight: 750; }
+.quien-rol { margin-top: 4px; color: var(--acero); }
+.quien-enlaces { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 620px) {
+  .chequeo-controles, .quien-panel { grid-template-columns: minmax(0, 1fr); }
 }
 
 /* ===== Cómo empezamos ===== */
@@ -504,7 +510,7 @@ details p { padding: 0 32px 22px 0; color: var(--acero); font-size: 17px; }
 .hero-centro .hero-emblema { animation: aparecer-emblema 1100ms var(--ease-out) both; }
 .hero-centro .entra:not(.hero-emblema) { animation: entrar var(--dur-entrada) var(--ease-out) both; animation-delay: calc(350ms + var(--orden) * 90ms); }
 
-/* Hero de cada área: el texto entra al cargar y el producto se arma en orden (chat o informe). */
+/* Hero de cada área: el texto entra al cargar y los hallazgos del informe aparecen en orden. */
 .hero-linea .columna .entra { animation: entrar var(--dur-entrada) var(--ease-out) both; animation-delay: calc(120ms + var(--orden) * 80ms); }
 .informe .entra { animation: entrar 480ms var(--ease-out) both; animation-delay: calc(500ms + var(--orden) * 140ms); }
 
@@ -516,19 +522,10 @@ details p { padding: 0 32px 22px 0; color: var(--acero); font-size: 17px; }
   .logo .emblema img { transition: transform var(--dur-hover) var(--ease-out); }
 }
 
-/* Mensajes del chat: llegan en orden la primera vez que se ve la sección. */
-.telefono .entra { animation: entrar 520ms var(--ease-out) both; animation-delay: calc(200ms + var(--orden) * 380ms); }
-@supports (animation-timeline: view()) {
-  .telefono .entra { animation-timeline: view(); animation-range: entry 20% cover 30%; animation-delay: 0s; }
-}
-
-/* En el hero el chat no espera al scroll: los mensajes llegan en orden al cargar. */
-.hero-linea .telefono .entra { animation: entrar 520ms var(--ease-out) both; animation-timeline: auto; animation-range: normal; animation-delay: calc(450ms + var(--orden) * 380ms); }
-
 @media (prefers-reduced-motion: reduce) {
   /* Menos movimiento, no cero: se mantienen los fundidos, sin desplazamientos. */
-  .hero-linea .columna .entra, .informe .entra, .hero-linea .telefono .entra { animation-name: aparecer; animation-duration: 300ms; }
-  .hero-centro .hero-emblema, .hero-centro .entra:not(.hero-emblema), .telefono .entra { animation-name: aparecer; animation-duration: 300ms; }
+  .hero-linea .columna .entra, .informe .entra { animation-name: aparecer; animation-duration: 300ms; }
+  .hero-centro .hero-emblema, .hero-centro .entra:not(.hero-emblema) { animation-name: aparecer; animation-duration: 300ms; }
   .emblema-con-brillo .emblema-destello span { animation: none; display: none; }
   .boton:active { transform: none; }
   .menu-celular { transform: none; }

@@ -1,6 +1,6 @@
 // CAPA DE PRESENTACIÓN — portada de la marca (raon.uy).
 
-import type { PaginaPortada } from "@/dominio/paginas";
+import type { ContenidoPortada } from "@/aplicacion/paginas";
 import { areasDeLaPortada } from "@/aplicacion/navegacion";
 import { Emblema } from "@/presentacion/componentes/Emblema";
 import { BotonAccion, ConDestacado } from "@/presentacion/componentes/Enlaces";
@@ -9,9 +9,10 @@ import { Cabecera } from "@/presentacion/estructura/Cabecera";
 import { Cierre } from "@/presentacion/estructura/Cierre";
 import { Pie } from "@/presentacion/estructura/Pie";
 import { EncabezadoDeSeccion, ListaCheck, orden } from "@/presentacion/secciones/Comunes";
+import { QuienEstaDetras } from "@/presentacion/secciones/QuienEstaDetras";
 
-export function Portada({ contenido }: { contenido: PaginaPortada }) {
-  const { accion, hero } = contenido;
+export function Portada({ contenido }: { contenido: ContenidoPortada }) {
+  const { accion, hero, chequeo } = contenido;
 
   return (
     <>
@@ -19,10 +20,10 @@ export function Portada({ contenido }: { contenido: PaginaPortada }) {
 
       <main id="contenido">
         {/* La marca */}
-        <section id="inicio" className="pantalla hero">
+        <section id="inicio" className="pantalla pantalla-completa hero">
           <div className="hero-luz" aria-hidden="true" />
           <div className="wrap hero-centro">
-            <Emblema tam={280} brillo prioridad className="entra hero-emblema" />
+            <Emblema tam={120} brillo prioridad className="entra hero-emblema" />
             <p className={`marca entra ${orden(1)}`} translate="no" aria-hidden="true">RAON</p>
             <h1 className={`titulo-hero entra ${orden(2)}`}>{hero.titulo}</h1>
             <p className={`bajada entra ${orden(3)}`}>{hero.bajada}</p>
@@ -30,7 +31,29 @@ export function Portada({ contenido }: { contenido: PaginaPortada }) {
               <BotonAccion accion={accion} className="boton boton-primario" />
               <a href={hero.secundario.ancla} className="boton boton-secundario">{hero.secundario.texto}</a>
             </div>
-            <ul className={`datos-hero entra ${orden(5)}`}>
+            <div className={`panel chequeo-panel entra ${orden(5)}`}>
+              <h2>{chequeo.titulo}</h2>
+              <form method="get" action={chequeo.accion} target="_blank" rel="noopener noreferrer" aria-describedby="chequeo-nota">
+                <label htmlFor="chequeo-dominio">{chequeo.etiqueta}</label>
+                <div className="chequeo-controles">
+                  <input
+                    id="chequeo-dominio"
+                    name="dominio"
+                    type="text"
+                    inputMode="url"
+                    autoComplete="off"
+                    autoCapitalize="none"
+                    spellCheck={false}
+                    required
+                    maxLength={253}
+                    placeholder={chequeo.ejemplo}
+                  />
+                  <button type="submit" className="boton boton-secundario boton-chico">{chequeo.boton}</button>
+                </div>
+              </form>
+              <p id="chequeo-nota">{chequeo.nota}</p>
+            </div>
+            <ul className={`datos-hero entra ${orden(6)}`}>
               {hero.ofertas.map((o) => (
                 <li key={o.texto}><Check tam={18} trazo={2.4} color="var(--cobre)" /><span><ConDestacado valor={o} /></span></li>
               ))}
@@ -57,6 +80,7 @@ export function Portada({ contenido }: { contenido: PaginaPortada }) {
           </div>
         </section>
 
+        <QuienEstaDetras />
         <Cierre accion={accion} contenido={contenido.cierre} />
       </main>
 

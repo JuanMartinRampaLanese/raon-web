@@ -18,8 +18,15 @@ export const portada: PaginaPortada = {
     secundario: { texto: "Ver servicios", ancla: "#areas" },
     ofertas: [
       { destacado: "Prueba de 24 horas", texto: "de cobranza, sin costo" },
-      { destacado: "Revisión de seguridad gratis", texto: "para 10 negocios" },
+      { destacado: "Herramientas de seguridad gratis:", texto: "chequeo de dominio y analizador de phishing" },
     ],
+  },
+  chequeo: {
+    titulo: "¿Pueden mandar mails falsos a nombre de tu empresa?",
+    etiqueta: "Escribí tu dominio o tu mail",
+    ejemplo: "tuempresa.com.uy",
+    boton: "Revisar mi dominio",
+    nota: "Gratis y en segundos. Solo miramos información pública y no guardamos lo que escribís. Se abre en otra pestaña.",
   },
   areas: {
     titulo: "Servicios de RAON",

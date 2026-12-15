@@ -28,7 +28,7 @@ export function politicaDeContenido(nonce: string, desarrollo: boolean): string 
     `connect-src 'self'${desarrollo ? " ws:" : ""}`,
     "object-src 'none'",
     "base-uri 'none'",
-    "form-action 'none'",
+    "form-action https://chequeo.raon.uy",
     "frame-ancestors 'none'",
     ...(desarrollo ? [] : ["upgrade-insecure-requests"]),
   ];

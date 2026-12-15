@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { enlaceDeContacto } from "../src/dominio/contacto.ts";
 import { canalesDeContacto, enlaceDeAccion } from "../src/aplicacion/contacto.ts";
 import { enlacesDelMenu, enlacesDelPie } from "../src/aplicacion/navegacion.ts";
-import { contenidoDeAutomatizacion } from "../src/aplicacion/paginas.ts";
+import { contenidoDeAutomatizacion, contenidoDeCiberseguridad } from "../src/aplicacion/paginas.ts";
 import { datosEstructuradosComoJson, entradasDelSitemap, metadatosDePagina } from "../src/aplicacion/seo.ts";
 import { contenidoSecurityTxt } from "../src/aplicacion/seguridad.ts";
 import { acciones } from "../src/datos/acciones.ts";
@@ -62,20 +62,28 @@ test("security.txt cumple el RFC 9116 y vence en menos de un año", () => {
   assert.ok(dias > 300 && dias < 365, `vence en ${dias} días`);
 });
 
-test("los productos con demo traen un enlace externo", () => {
-  const contenido = contenidoDeAutomatizacion();
-  assert.ok(contenido.productos.conDemo.length > 0);
-  for (const producto of contenido.productos.conDemo) {
-    assert.equal(producto.demo?.externo, true, `la demo de ${producto.slug} debe abrirse aparte`);
-  }
+test("automatización mantiene sus dos demos y sus tres productos sin demo", () => {
+  const { conDemo, sinDemo } = contenidoDeAutomatizacion().productos;
+  assert.deepEqual(conDemo.map((producto) => producto.slug), ["cobranza", "conciliacion"]);
+  assert.deepEqual(sinDemo.map((producto) => producto.slug), ["agente-whatsapp", "facturas", "a-medida"]);
 });
 
-test("cada producto usa su propio mensaje de contacto", () => {
-  const contenido = contenidoDeAutomatizacion();
-  const preparados = [...contenido.productos.conDemo, ...contenido.productos.sinDemo];
+test("ciberseguridad muestra las tres herramientas en orden", () => {
+  const { conDemo, sinDemo } = contenidoDeCiberseguridad().productos;
+  assert.deepEqual(conDemo.map((producto) => producto.slug), ["chequeo", "analizador", "vigilancia"]);
+  assert.deepEqual(sinDemo, []);
+});
+
+test("cada producto usa su propio contacto y cada demo trae su texto y un enlace externo", () => {
+  const automatizacion = contenidoDeAutomatizacion().productos;
+  const ciberseguridad = contenidoDeCiberseguridad().productos;
+  const preparados = [...automatizacion.conDemo, ...automatizacion.sinDemo, ...ciberseguridad.conDemo];
   for (const producto of productos) {
     const preparado = preparados.find((candidato) => candidato.slug === producto.slug);
     assert.ok(preparado, `falta preparar ${producto.slug}`);
     assert.deepEqual(preparado.contacto, enlaceDeContacto(sitio, producto.mensaje));
+    if ("demo" in producto) {
+      assert.deepEqual(preparado.demo, { href: producto.demo.url, texto: producto.demo.texto, externo: true });
+    }
   }
 });

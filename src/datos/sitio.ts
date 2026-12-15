@@ -13,4 +13,6 @@ export const sitio: Sitio = {
   ciudad: "Montevideo, Uruguay",
   // Dirección completa del perfil. Ej.: "https://instagram.com/raon.uy".
   instagram: "",
+  linkedin: "https://www.linkedin.com/in/juanmartinrampa",
+  github: "https://github.com/JuanMartinRampaLanese",
 };
